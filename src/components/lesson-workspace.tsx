@@ -24,7 +24,7 @@ function SectionLoading() {
   return <div role="status" className="feedback-glass flex items-center gap-2 p-5 text-sm"><span className="busy-spinner" aria-hidden="true" />Opening section…</div>;
 }
 
-type Tab = "notes" | "video" | "lab" | "solutions";
+type Tab = "notes" | "video" | "quiz" | "lab" | "solutions";
 
 function youtubeId(url: string | null) {
   if (!url) return null;
@@ -76,11 +76,12 @@ export function LessonWorkspace({
   function openTab(target: Tab) {
     setVisited(current => current.has(target) ? current : new Set([...current, target]));
     setTab(target);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
   useEffect(() => {
     function showSection(event: Event) {
       const target = (event as CustomEvent<{ tab: Tab }>).detail?.tab;
-      if (target === "notes" || target === "video" || target === "lab") {
+      if (target === "notes" || target === "video" || target === "quiz" || target === "lab") {
         setVisited(current => current.has(target) ? current : new Set([...current, target]));
         setTab(target);
       }
@@ -142,9 +143,10 @@ export function LessonWorkspace({
   const statusLabel = solved ? "solved" : quizPassed ? "in lab" : "reading";
 
   const tabs: { id: Tab; label: string; locked: boolean; hint: string }[] = [
-    { id: "notes", label: "Read docs", locked: false, hint: "lesson notes" },
-    { id: "video", label: "Watch video", locked: false, hint: "short video" },
-    { id: "lab", label: "Lab", locked: false, hint: quizPassed ? "coding task" : "quiz gate first" },
+    { id: "notes", label: "Learn", locked: false, hint: "lesson notes" },
+    { id: "video", label: "Video", locked: false, hint: "short video" },
+    { id: "quiz", label: "Quiz", locked: false, hint: "check your understanding" },
+    { id: "lab", label: "Lab", locked: !quizPassed, hint: quizPassed ? "practice writing code" : "pass the quiz to unlock" },
     { id: "solutions", label: "Compare", locked: !solved, hint: "solve to unlock" },
   ];
 
@@ -192,10 +194,10 @@ export function LessonWorkspace({
               {quizPassed ? (
                 <span className="flex items-center gap-1.5 text-lime">
                   <span className="pulse-dot" aria-hidden="true" />
-                  gate passed
+                  quiz passed
                 </span>
               ) : (
-                <span className="text-muted">gate closed</span>
+                <span className="text-muted">quiz not taken</span>
               )}
               {solved && <span className="chip chip-lime">solved</span>}
               {usedAiHint && <span className="chip chip-quiet">Used Gemini for hints</span>}
@@ -216,13 +218,13 @@ export function LessonWorkspace({
               {!quizPassed ? (
                 <div className="panel border-lime/30 bg-lime/[0.06] p-5 sm:p-6">
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">
-                    Next · step 2, the quiz gate
+                    Next · step 2, check your understanding
                   </p>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">
-                    Answer {quiz.length} questions. Four correct unlock the coding task. You can retry
+                    Answer {quiz.length} questions about this lesson. Get {Math.ceil(quiz.length * 0.8)} correct to unlock the lab. You can retry
                     as often as you need.
                   </p>
-                  <button type="button" className="btn btn-lime mt-4" onClick={() => openTab("lab")}>
+                  <button type="button" className="btn btn-lime mt-4" onClick={() => openTab("quiz")}>
                     Start the quiz →
                   </button>
                 </div>
@@ -234,7 +236,7 @@ export function LessonWorkspace({
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/70">
                     {solved
                       ? "You solved this one. Compare approaches with classmates, or continue to the next lesson."
-                      : "The gate is open. Write the function, run the tests, and earn the XP."}
+                      : "The lab is ready. Write your code, run it, and submit your answer to earn XP."}
                   </p>
                   <button
                     type="button"
@@ -268,22 +270,22 @@ export function LessonWorkspace({
             </div>
           )}
 
-          {visited.has("lab") && !quizPassed && (
-            <div data-tour="lesson-quiz" hidden={tab !== "lab"} className="space-y-4">
+          {visited.has("quiz") && (
+            <div data-tour="lesson-quiz" hidden={tab !== "quiz"} className="space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
-                <p className="eyebrow">Step 2 · quiz gate</p>
+                <p className="eyebrow">Step 2 · check your understanding</p>
                 <p className="text-[11px] text-muted">The coding task opens after a pass.</p>
               </div>
-              <QuizGate
+              {quizPassed ? <div className="panel p-6"><p className="text-sm leading-6">You have passed this quiz. Try the lab to put these ideas into practice.</p><button type="button" className="btn btn-lime mt-4" onClick={() => openTab("lab")}>Open Lab →</button></div> : <QuizGate
                 lessonId={lesson.id}
                 questions={quiz}
                 bestScore={progress?.quiz_score ?? 0}
                 onPassed={() => {
                   setQuizPassed(true);
-                  setTab("lab");
+                  openTab("lab");
                   router.refresh();
                 }}
-              />
+              />}
             </div>
           )}
 
@@ -412,8 +414,8 @@ export function LessonWorkspace({
             <ol className="mt-4 space-y-1.5">
               {[
                 { label: "Read the notes", done: tab !== "notes", current: tab === "notes", target: "notes" as Tab },
-                { label: "Pass the quiz gate", done: quizPassed, current: tab === "lab" && !quizPassed, target: "lab" as Tab },
-                { label: "Solve the coding task", done: solved, current: quizPassed && !solved, target: "lab" as Tab },
+                { label: "Pass the quiz", done: quizPassed, current: tab === "quiz", target: "quiz" as Tab },
+                { label: "Solve the coding task", done: solved, current: tab === "lab", target: "lab" as Tab, locked: !quizPassed },
                 { label: "Compare solutions", done: false, current: tab === "solutions", target: "solutions" as Tab, locked: !solved },
               ].map((step, i) => (
                 <li key={step.label}>
@@ -474,7 +476,7 @@ export function LessonWorkspace({
                 AI tutor
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink/65">
-                Opens with the coding task, after the quiz gate. It uses your Gemini key through the app. The server does not save your key.
+                Opens with the coding task, after the quiz. It uses your Gemini key through the app. The server does not save your key.
               </p>
             </div>
           )}

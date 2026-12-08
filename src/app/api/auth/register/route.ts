@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { findRosterMatch, normalizeName } from "@/lib/roster";
+import { findRosterMatch, normalizeName, normalizeRoll } from "@/lib/roster";
 
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -78,6 +78,9 @@ export async function POST(request: Request) {
   }
 
   const row = match.row;
+  if (rollNumber && row.roll_number && normalizeRoll(rollNumber) !== normalizeRoll(row.roll_number)) {
+    return NextResponse.json({ error: "That roll number does not match your roster entry. Check it or contact your instructor." }, { status: 403 });
+  }
 
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
@@ -118,7 +121,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const claim = { claimed_by: userId, claimed_at: new Date().toISOString() };
+  const claim = { claimed_by: userId, claimed_at: new Date().toISOString(),
+    ...(rollNumber && !row.roll_number ? { roll_number: rollNumber } : {}),
+  };
   const { data: claimed, error: claimError } = await admin
     .from("allowed_students")
     .update(claim)

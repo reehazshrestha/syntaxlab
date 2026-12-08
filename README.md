@@ -68,3 +68,19 @@ npm run build
 ## Credits
 
 Byte’s mascot SVG assets come from [Arcrawls](https://github.com/fujiDevv/context-aware-browser-pet), adapted from [clawd-pet](https://github.com/abderrahimghazali/clawd-pet). Upstream notices and asset licenses are preserved in [public/buddy/LICENSE](public/buddy/LICENSE). The SyntaxLab mark and banner match the platform’s existing brace-and-lime identity.
+
+### Beginner-first curriculum upgrade
+
+Apply `supabase/migrations/0018_beginner_programs.sql` after the previous migrations, then deploy the matching app code. It keeps lesson IDs and student progress, replaces the first nine function-wrapper labs with plain programs checked against printed output, and introduces custom functions in the functions lesson. Existing saved code is preserved. New installations can use the updated `supabase/seed.sql`. Quiz answers remain in private `lesson_quizzes`; grading and XP still use the existing RPCs.
+
+Registration now saves a supplied roll number on the claimed `allowed_students` row when that row has none. An existing roster roll is checked rather than overwritten. Previously discarded roll numbers cannot be recovered automatically; an instructor can enter them in the existing admin roster editor.
+
+### Learning experience upgrade (0019)
+
+Apply `supabase/migrations/0019_learning_experience.sql` after existing migrations and deploy the matching application. This original curriculum uses short focused topics, editable examples, topic-specific quizzes and scaffolded labs. Strings now come before decisions. All 18 lesson IDs and existing student progress are preserved; existing saved code remains available even where a task changed. Use Reset in the lab to begin the revised task. No W3Schools text or assets are copied.
+
+Run `npm run test:learning`, `npm run test:curriculum`, `npm run test:seeder`, and `npm run test:sql` to check the content, expected outputs, actual worker harness, rendered learning components, seed validation and upgrade SQL.
+
+### Reset learning progress while keeping accounts
+
+The optional owner-run `supabase/admin/reset-progress.sql` clears progress, saved solutions, quiz results, XP/streaks, badges, hint usage, guide progress and project work for every user. It preserves sign-in accounts, roles, claimed roster entries/roll numbers and lesson IDs. It installs the current beginner curriculum in the same transaction. Run the entire file in the intended Supabase SQL Editor. It is deliberately outside migrations and is never run automatically by a deployment. `node scripts/test-progress-reset.mjs` verifies clearing, preservation, rollback and late-worker safety.

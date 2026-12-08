@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { QuizQuestion } from "@/lib/types";
+import { PythonCode } from "@/components/python-code";
 import { useFeedback } from "@/lib/feedback";
 
 type GradedQuestion = {
@@ -30,6 +31,7 @@ export function QuizGate({
   onPassed: () => void;
 }) {
   const feedback = useFeedback();
+  const [active, setActive] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null));
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -70,8 +72,8 @@ export function QuizGate({
       setResult(graded);
 
       if (graded.passed) {
-        feedback.success("Quiz passed", "The coding lab is unlocked.");
-        onPassed();
+        feedback.success("Quiz passed", "Read the explanations, then continue to the lab.");
+        // Keep explanations visible until the learner chooses to open the lab.
       } else {
         feedback.warning(
           "Not a pass yet",
@@ -88,6 +90,7 @@ export function QuizGate({
 
   function retry() {
     setResult(null);
+    setActive(0);
     setAnswers(questions.map(() => null));
     setError(null);
   }
@@ -105,7 +108,7 @@ export function QuizGate({
               Step 2 · knowledge check
             </p>
             <h2 className="mt-1 font-mono text-sm uppercase tracking-[0.12em] text-void">
-              Pass {passMark} of {Math.max(questions.length, 5)} to unlock the lab
+              Pass {passMark} of {questions.length} to unlock the lab
             </h2>
           </div>
           <span className="rounded-full border border-void/25 bg-void/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-void/75">
@@ -123,6 +126,7 @@ export function QuizGate({
           return (
             <fieldset
               key={qi}
+              hidden={!result && active !== qi}
               className={`panel rounded-2xl px-4 py-5 transition-colors sm:px-5 ${
                 settle === "correct"
                   ? "border-lime/40"
@@ -148,9 +152,10 @@ export function QuizGate({
                   </span>
                 )}
               </div>
-              <p className="mb-4 flex gap-2.5 text-[0.95rem] font-medium leading-snug text-ink">
-                {question.question}
-              </p>
+              <div className="mb-4 space-y-3 text-[0.95rem] font-medium leading-relaxed text-ink">
+                <p className="whitespace-pre-wrap">{question.question.split(/\n\n/)[0]}</p>
+                {question.question.includes("\n\n") && <PythonCode code={question.question.split(/\n\n/).slice(1).join("\n\n").replace(/^```python\n|\n```$/g, "")} />}
+              </div>
               <div className="grid gap-2">
                 {question.options.map((option, oi) => {
                   const selected = chosen === oi;
@@ -173,9 +178,9 @@ export function QuizGate({
                       <input
                         type="radio"
                         name={`q-${qi}`}
-                        className="sr-only"
+                        className="size-4 shrink-0 accent-lime"
                         checked={selected}
-                        disabled={locked}
+                        disabled={locked || pending}
                         onChange={() =>
                           setAnswers((current) => current.map((v, i) => (i === qi ? oi : v)))
                         }
@@ -185,13 +190,13 @@ export function QuizGate({
                           isAnswer
                             ? "border-lime/60 bg-acid text-void"
                             : selected
-                              ? "border-rust/50 text-rust"
+                              ? graded ? "border-rust/50 text-rust" : "border-lime/60 text-lime"
                               : "border-line text-muted group-hover:border-ink/30"
                         }`}
                       >
                         {String.fromCharCode(65 + oi)}
                       </span>
-                      <span className="leading-snug">{option}</span>
+                      <span className="whitespace-pre-wrap font-mono leading-relaxed">{option}</span>
                     </label>
                   );
                 })}
@@ -216,6 +221,11 @@ export function QuizGate({
         })}
       </div>
 
+      {!result && <nav aria-label="Quiz questions" className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4">
+        <button type="button" className="btn btn-ghost" disabled={active === 0 || pending} onClick={() => setActive(n => n - 1)}>← Previous question</button>
+        <span className="text-xs text-muted">Question {active + 1} of {questions.length}</span>
+        <button type="button" className="btn btn-ghost" disabled={active >= questions.length - 1 || answers[active] === null || pending} onClick={() => setActive(n => n + 1)}>Next question →</button>
+      </nav>}
       <div className="border-t border-line px-4 py-4 sm:px-5" aria-live="polite">
         {result ? (
           <div
@@ -229,14 +239,15 @@ export function QuizGate({
                   result.passed ? "text-lime" : "text-rust"
                 }`}
               >
-                {result.passed ? "Gate open" : "Gate closed"}
+                {result.passed ? "Quiz complete" : "Keep practicing"}
               </p>
               <p className="mt-1 text-sm text-ink/75">
                 {result.passed
-                  ? `${result.score}/${result.total} correct — the coding lab is unlocked below.`
-                  : `${result.score}/${result.total} correct. Read the explanations, then retry when ready.`}
+                  ? `${result.score}/${result.total} correct — review the explanations, then continue to the lab.`
+                  : `${result.score}/${result.total} correct. Read why each answer works, then try again.`}
               </p>
             </div>
+            {result.passed && <button type="button" className="btn btn-lime" onClick={onPassed}>Continue to Lab →</button>}
             {!result.passed && (
               <button type="button" className="btn" onClick={retry}>
                 Try again
@@ -267,7 +278,7 @@ export function QuizGate({
                   </div>
                 </div>
                 <p className="mt-1.5 text-[11px] text-muted">
-                  {complete ? "Ready to grade." : `Answer all ${questions.length} questions to submit.`}
+                  {complete ? "Ready to check your answers." : `Answer all ${questions.length} questions to submit.`}
                 </p>
               </div>
               <button

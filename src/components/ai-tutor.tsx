@@ -70,6 +70,7 @@ export function AiTutor({
   const [apiKey, setApiKey] = useState("");
   const [keyDraft, setKeyDraft] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [pending, setPending] = useState<HelperKind | null>(null);
   const [response, setResponse] = useState<{ title: string; text: string } | null>(null);
   const [messageTone, setMessageTone] = useState<"success" | "error">("error");
@@ -99,12 +100,19 @@ export function AiTutor({
     return () => window.removeEventListener("keydown", onKey);
   }, [settingsOpen]);
 
+  useEffect(() => {
+    setSlow(false);
+    if (!pending && !connecting) return;
+    const timer = window.setTimeout(() => setSlow(true), 6000);
+    return () => window.clearTimeout(timer);
+  }, [pending, connecting]);
+
   async function saveKey() {
     const trimmed = keyDraft.trim() || apiKey;
     if (!trimmed) { setMessageTone("error"); setMessage("Paste a key first."); return; }
     setConnecting(true); setMessage(null); setMessageTone("error");
     try {
-      const res = await fetch("/api/ai/gemini", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "connect", apiKey: trimmed, model }), signal: AbortSignal.timeout(75_000) });
+      const res = await fetch("/api/ai/gemini", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "connect", apiKey: trimmed, model }), signal: AbortSignal.timeout(30_000) });
       const payload = await res.json();
       if (!res.ok) throw new Error(payload.error ?? "Could not connect to Gemini.");
       setMessageTone("success"); playSound("success");
@@ -141,7 +149,7 @@ export function AiTutor({
     try {
       const activeModel = model;
       const res = await fetch("/api/ai/gemini", {
-        method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(75_000),
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(30_000),
         body: JSON.stringify({ action: "help", apiKey, model: activeModel, lessonId, kind: action.kind, code, error }),
       });
       const payload = await res.json();
@@ -249,7 +257,7 @@ export function AiTutor({
             </p>
           )}
 
-          {pending && <p role="status" className="flex items-center gap-2 text-sm text-muted"><span className="busy-spinner" aria-hidden="true" />Gemini is writing your answer…</p>}
+          {pending && <p role="status" className="flex items-center gap-2 text-sm text-muted"><span className="busy-spinner" aria-hidden="true" />{slow ? "Still waiting for Gemini. This request will stop shortly if it cannot finish." : "Asking Gemini for one small next step…"}</p>}
 
           {response && (
             <div className="rise rounded-xl border border-iris/30 bg-iris/[0.07] px-3 py-2.5">

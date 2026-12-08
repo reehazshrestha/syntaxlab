@@ -22,8 +22,8 @@ begin
   {
     "slug": "print-output",
     "title": "Your First Python Program",
-    "summary": "Write and run your first Python code.",
-    "doc_markdown": "# Your First Python Program\n\nWrite and run your first Python code.\n\n## What you will learn\n\n- Show text and numbers on the screen.\n- Understand the difference between showing a value and giving it back.\n\n## One instruction at a time\n\nA program is a list of instructions for a computer. Python reads them from top to bottom. print() means “show this on the screen.” Put text inside quotes, like \"Hello\". A line starting with # is a note for people; Python skips it.\n\n```python\n# This line explains the program\nprint(\"Hello, Python!\")\nprint(2 + 3)\n```\n\nYou should see:\n\n```text\nHello, Python!\n5\n```\n\n## Show more than one value\n\nYou can put several values inside print(). Separate them with commas. Python normally puts a space between them. sep changes that space. end changes what comes after the last value.\n\n```python\nprint(\"Ada\", \"Lovelace\")\nprint(\"2026\", \"12\", \"07\", sep=\"-\")\nprint(\"Ready\", end=\"!\\n\")\n```\n\nYou should see:\n\n```text\nAda Lovelace\n2026-12-07\nReady!\n```\n\n## Make a small reusable action\n\nA function is a named group of instructions. def starts its definition. The lines under it are moved four spaces to the right; those spaces show which lines belong to the function. A definition is like writing a recipe. Calling the function is like following that recipe. return gives a result back to the code that called it. print() shows a result instead.\n\n```python\ndef welcome():\n    return \"Welcome to Python!\"\n\nprint(welcome())\n```\n\nYou should see:\n\n```text\nWelcome to Python!\n```\n\n## Try it yourself\n\nChange the message and run it again. Then make a function that returns your name and print what it returns. In the coding task, return the exact message instead of only printing it.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "summary": "Tell the computer to show a message.",
+    "doc_markdown": "# Your First Python Program\n\nTell the computer to show a message.\n\n## What is a program?\n\nA program is a list of instructions for a computer. Python is the language we use to write those instructions. You do not need to install anything for these lessons. The editor on this page runs Python for you. Code is the text you write in that editor. Output is what the program shows after it runs.\n\n### Example — edit and run\n\n```python\nprint(\"I am learning Python\")\n```\n\nExpected output:\n\n```text\nI am learning Python\n```\n\n### Try a small change\n\nClick Run example. Look below the editor for the output. Change learning to trying, then run again.\n\n## Your first instruction\n\nprint() is a tool Python already provides. It shows a value. Write print in lowercase, then opening and closing round brackets. Put your message between matching quotes inside the brackets. The quotes tell Python this is text; the quotes themselves are not printed.\n\n### Example — edit and run\n\n```python\nprint(\"Good morning\")\n```\n\nExpected output:\n\n```text\nGood morning\n```\n\n### Try a small change\n\nTry single quotes around the message. Both kinds work if the opening and closing quotes match.\n\n## One line at a time\n\nPython follows instructions from top to bottom. A new print instruction normally starts a new output line. A line beginning with # is a comment: a note for people that Python skips. Leave the start of these simple instructions at the left edge.\n\n### Example — edit and run\n\n```python\nprint(\"Ready\")\n# This is a note, not output\nprint(\"Go\")\n```\n\nExpected output:\n\n```text\nReady\nGo\n```\n\n### Try a small change\n\nSwap the two print lines. Predict which message will appear first.\n\n## Fix a small mistake\n\nPython cares about spelling, capital letters and matching brackets. Print is a different name from print. An unfinished quote or bracket causes a syntax error. Syntax means the rules for writing code. If you get an error, read the last line of the message and check one thing at a time.\n\n### Example — edit and run\n\n```python\nprint(\"I can fix mistakes\")\n```\n\nExpected output:\n\n```text\nI can fix mistakes\n```\n\n### Try a small change\n\nRemove the last bracket and run. Read the error, put the bracket back, and run again.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nShow Hello, world! on the first line and I am ready to learn. on the second line. Use two print instructions.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 0,
     "video_end_sec": 349,
@@ -35,81 +35,81 @@ begin
       }
     ],
     "challenge": {
-      "prompt": "Write welcome(). It must return the text \"Welcome to Python!\" exactly. Do not only print it.",
-      "function_name": "welcome",
-      "starter_code": "def welcome():\n    return \"\"\n",
+      "prompt": "Show Hello, world! on the first line and I am ready to learn. on the second line. Use two print instructions.",
+      "function_name": "",
+      "starter_code": "# Show the first message below.\n\n# Show the second message below.\n",
       "examples": [
         {
           "args": [],
-          "expected": "Welcome to Python!"
+          "expected": "Hello, world!\nI am ready to learn.\n"
         }
       ],
       "tests": [
         {
           "args": [],
-          "expected": "Welcome to Python!"
+          "expected": "Hello, world!\nI am ready to learn.\n"
         }
       ],
-      "test_code": "assert welcome() == 'Welcome to Python!'\n"
+      "test_code": ""
     },
     "quizzes": [
       {
-        "question": "Which displays text?",
+        "question": "What appears on screen?\n\nprint(\"Hi\")",
         "options": [
-          "print(\"Hello\")",
-          "Print(\"Hello\")",
-          "print(Hello)"
+          "Hi",
+          "\"Hi\"",
+          "print"
         ],
         "answer": 0,
-        "explanation": "print is lowercase and literal text needs quotes."
+        "explanation": "print shows the message without its surrounding quotes."
       },
       {
-        "question": "What is print(2 + 3)?",
+        "question": "Which instruction is written correctly?",
         "options": [
-          "23",
-          "5",
-          "2 + 3"
+          "Print(\"Ready\")",
+          "print(\"Ready\"",
+          "print(\"Ready\")"
+        ],
+        "answer": 2,
+        "explanation": "The built-in name is lowercase print, and both brackets must be present."
+      },
+      {
+        "question": "What does a line starting with # do?",
+        "options": [
+          "Stops all Python code",
+          "Leaves a note for people",
+          "Shows text on screen"
         ],
         "answer": 1,
-        "explanation": "Python evaluates the addition before printing."
+        "explanation": "Python skips comments when it runs the program."
       },
       {
-        "question": "What starts a comment?",
+        "question": "Which message appears first?\n\nprint(\"Start\")\nprint(\"Finish\")",
         "options": [
-          "#",
-          "//",
-          "<!--"
+          "Start",
+          "Finish",
+          "Both appear on the same line"
         ],
         "answer": 0,
-        "explanation": "A # begins a Python comment."
+        "explanation": "Python runs these instructions from top to bottom."
       },
       {
-        "question": "What separates print(\"a\", \"b\") by default?",
+        "question": "How should you fix an unfinished print instruction?",
         "options": [
-          "A comma",
-          "A space",
-          "Nothing"
+          "Add def before every line",
+          "Remove every quote",
+          "Check its quotes and brackets"
         ],
-        "answer": 1,
-        "explanation": "The default separator is one space."
-      },
-      {
-        "question": "What sends a result back to a caller?",
-        "options": [
-          "print",
-          "return",
-          "comment"
-        ],
-        "answer": 1,
-        "explanation": "return provides the function result."
+        "answer": 2,
+        "explanation": "Text needs matching quotes, and print needs closing brackets."
       }
     ]
   },
   {
     "slug": "variables-and-print",
-    "title": "Variables & Types",
-    "summary": "Give values names and learn the basic kinds of data.",
-    "doc_markdown": "# Variables & Types\n\nGive values names and learn the basic kinds of data.\n\n## What you will learn\n\n- Store a value in a variable.\n- Use text, whole numbers, decimal numbers and true/false values.\n\n## Give a value a name\n\nA variable is a name for a value. In score = 10, = means “store 10 under the name score.” Read the right side first. score = score + 5 uses the old score, adds 5, then saves the new result. Names cannot start with a number. Use clear names such as student_name.\n\n```python\nstudent_name = \"Ada\"\nscore = 10\nscore = score + 5\nprint(student_name, score)\n```\n\nYou should see:\n\n```text\nAda 15\n```\n\n## Know what kind of value you have\n\nA type tells Python what kind of value it is. str means text, int means a whole number, float means a decimal number, and bool means True or False. Quotes matter: \"20\" is text but 20 is a number. type() tells you the type.\n\n```python\nprint(type(\"Ada\"))\nprint(type(20))\nprint(type(3.5))\nprint(type(True))\n```\n\nYou should see:\n\n```text\n<class 'str'>\n<class 'int'>\n<class 'float'>\n<class 'bool'>\n```\n\n## Put values into a message\n\nAn f-string is an easy way to put values inside text. Put f before the opening quote. Inside the text, put a variable or calculation between { and }. Python replaces that part with its value.\n\n```python\nname = \"Ada\"\nscore = 15\nprint(f\"{name} scored {score} points\")\n```\n\nYou should see:\n\n```text\nAda scored 15 points\n```\n\n## Use values passed to a function\n\nA parameter is a name written inside a function definition. It receives the value you pass when you call the function. In describe(\"Ada\", 20), name receives \"Ada\" and age receives 20. return sends the finished message back.\n\n```python\ndef describe(name, age):\n    return f\"{name} is {age}\"\n\nprint(describe(\"Ada\", 20))\n```\n\nYou should see:\n\n```text\nAda is 20\n```\n\n## Try it yourself\n\nMake variables for your name and age. Print a sentence using them. Change the age and run it again. Check the type of 20 and \"20\". For the task, include the spaces and punctuation shown in the example.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "title": "Variables: Remember a Value",
+    "summary": "Save a value, give it a name, and use it again.",
+    "doc_markdown": "# Variables: Remember a Value\n\nSave a value, give it a name, and use it again.\n\n## Save a value\n\nA variable is a name that refers to a value. Write the name, an equals sign, and the value to save. This is called assignment. Python creates the variable when this line runs. No special declaration command is needed.\n\n### Example — edit and run\n\n```python\ncity = \"Pokhara\"\nprint(city)\n```\n\nExpected output:\n\n```text\nPokhara\n```\n\n### Try a small change\n\nChange the city. Use the variable name inside print, without quotes.\n\n## A name or literal text?\n\nA literal is a value written directly in your code. \"city\" is the literal text city. city without quotes asks Python for the value saved under that name. Save a variable before you read it.\n\n### Example — edit and run\n\n```python\ncity = \"Pokhara\"\nprint(\"city\")\nprint(city)\n```\n\nExpected output:\n\n```text\ncity\nPokhara\n```\n\n### Try a small change\n\nExplain why the two print lines show different things.\n\n## Change a saved value\n\nAssigning to the same name again replaces its previous value. A number has no quotes. You can use the current value in a calculation and save the result back under the same name.\n\n### Example — edit and run\n\n```python\npoints = 2\npoints = points + 1\nprint(points)\n```\n\nExpected output:\n\n```text\n3\n```\n\n### Try a small change\n\nChange the starting value to 7. Predict the new output.\n\n## Choose clear names\n\nUse names that describe the value, such as student_name. Names may contain letters, numbers and underscores, but cannot start with a number. Names are case-sensitive: age and Age are different. Use one consistent spelling.\n\n### Example — edit and run\n\n```python\nstudent_name = \"Mina\"\nprint(\"Hello, \" + student_name)\n```\n\nExpected output:\n\n```text\nHello, Mina\n```\n\n### Try a small change\n\nThe + sign joins these two pieces of text. Keep the space after the comma.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nSave \"Ada\" in student_name and 10 in points. Print student_name on one line and points on the next.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 349,
     "video_end_sec": 965,
@@ -121,103 +121,81 @@ begin
       }
     ],
     "challenge": {
-      "prompt": "Write greet(name). Return a greeting like \"Hello, Ada!\" when name is \"Ada\". Keep the comma, space and exclamation mark.",
-      "function_name": "greet",
-      "starter_code": "def greet(name):\n    return \"\"\n",
+      "prompt": "Save \"Ada\" in student_name and 10 in points. Print student_name on one line and points on the next.",
+      "function_name": "",
+      "starter_code": "student_name = \"\"\npoints = 0\n# Print the two saved values below.\n",
       "examples": [
         {
-          "args": [
-            "Ada"
-          ],
-          "expected": "Hello, Ada!"
-        },
-        {
-          "args": [
-            "Bashir"
-          ],
-          "expected": "Hello, Bashir!"
+          "args": [],
+          "expected": "Ada\n10\n"
         }
       ],
       "tests": [
         {
-          "args": [
-            "Ada"
-          ],
-          "expected": "Hello, Ada!"
-        },
-        {
-          "args": [
-            "Bashir"
-          ],
-          "expected": "Hello, Bashir!"
-        },
-        {
-          "args": [
-            ""
-          ],
-          "expected": "Hello, !"
+          "args": [],
+          "expected": "Ada\n10\n"
         }
       ],
-      "test_code": "assert greet('Ada') == 'Hello, Ada!'\nassert greet('Bashir') == 'Hello, Bashir!'\nassert greet('') == 'Hello, !'\n"
+      "test_code": ""
     },
     "quizzes": [
       {
-        "question": "Which assigns 10 to score?",
+        "question": "What is printed?\n\nscore = 4\nprint(score)",
         "options": [
-          "score = 10",
-          "score == 10",
-          "let score = 10"
-        ],
-        "answer": 0,
-        "explanation": "Assignment uses a single equals sign."
-      },
-      {
-        "question": "Which is text?",
-        "options": [
-          "42",
-          "\"42\"",
-          "True"
-        ],
-        "answer": 1,
-        "explanation": "Quoted values are strings."
-      },
-      {
-        "question": "What type is True?",
-        "options": [
-          "str",
-          "bool",
-          "float"
-        ],
-        "answer": 1,
-        "explanation": "True and False are booleans."
-      },
-      {
-        "question": "Which is an f-string?",
-        "options": [
-          "f\"Hi {name}\"",
-          "\"Hi {name}\"",
-          "f(Hi name)"
-        ],
-        "answer": 0,
-        "explanation": "The f prefix enables brace interpolation."
-      },
-      {
-        "question": "After x = 2; x = x + 3, x is?",
-        "options": [
-          "2",
-          "3",
-          "5"
+          "score",
+          "\"4\"",
+          "4"
         ],
         "answer": 2,
-        "explanation": "Reassignment stores the computed value."
+        "explanation": "The name score refers to the saved number 4."
+      },
+      {
+        "question": "Which is a valid variable name?",
+        "options": [
+          "student name",
+          "student_name",
+          "2students"
+        ],
+        "answer": 1,
+        "explanation": "Underscores are allowed. Spaces and a starting number are not."
+      },
+      {
+        "question": "What is the final value?\n\npoints = 3\npoints = 8\nprint(points)",
+        "options": [
+          "8",
+          "3",
+          "11"
+        ],
+        "answer": 0,
+        "explanation": "The second assignment replaces the earlier value."
+      },
+      {
+        "question": "What does print(\"name\") show?",
+        "options": [
+          "The value of a variable named name",
+          "Nothing",
+          "name"
+        ],
+        "answer": 2,
+        "explanation": "Quotes make name literal text."
+      },
+      {
+        "question": "Are age and Age the same variable?",
+        "options": [
+          "Only when printed",
+          "No, case matters",
+          "Yes, always"
+        ],
+        "answer": 1,
+        "explanation": "Python treats uppercase and lowercase letters as different."
       }
     ]
   },
   {
     "slug": "type-casting",
-    "title": "Type Casting",
-    "summary": "Change text into numbers, or numbers into text.",
-    "doc_markdown": "# Type Casting\n\nChange text into numbers, or numbers into text.\n\n## What you will learn\n\n- Choose the right type for a calculation.\n- Recognize a conversion that cannot work.\n\n## Text and numbers behave differently\n\nThe + sign adds numbers, but it joins strings. \"12\" + \"3\" gives \"123\". To add the numbers, first change each string into a number. This change is called type casting, or conversion.\n\n```python\nprint(\"12\" + \"3\")\nprint(int(\"12\") + int(\"3\"))\n```\n\nYou should see:\n\n```text\n123\n15\n```\n\n## Use a conversion function\n\nint() changes a value into a whole number when possible. float() makes a decimal number. str() makes text. bool() makes True or False. Zero and empty text are false. Nonempty text is true, even when the text is \"False\".\n\n```python\nprint(int(\"42\"))\nprint(float(\"3.5\"))\nprint(str(42))\nprint(bool(0), bool(7), bool(\"\"))\n```\n\nYou should see:\n\n```text\n42\n3.5\n42\nFalse True False\n```\n\n## Conversion can lose information\n\nint(3.9) gives 3. It cuts off the decimal part; it does not round to the nearest whole number. int(-3.9) gives -3. int(\"3.9\") does not work because that text contains a decimal point. Use float() first if you need to read decimal text.\n\n```python\nprint(int(3.9))\nprint(int(-3.9))\nprint(int(float(\"3.9\")))\n```\n\nYou should see:\n\n```text\n3\n-3\n3\n```\n\n## Try it yourself\n\nPredict \"2\" + \"3\", then compare it with int(\"2\") + int(\"3\"). In a normal terminal, input() reads a person’s answer as text. In this lab, the tests pass values directly to your function, so do not use input() in the coding task.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "title": "Text, Numbers and Types",
+    "summary": "Recognize kinds of values and convert number text.",
+    "doc_markdown": "# Text, Numbers and Types\n\nRecognize kinds of values and convert number text.\n\n## Kinds of values\n\nA data type tells you what kind of value you have. A string, or str, is text. An int is a whole number. A float is a number with a decimal point. A bool is either True or False. These two words have capital first letters and no quotes.\n\n### Example — edit and run\n\n```python\nprint(\"ticket\")\nprint(7)\nprint(2.5)\nprint(True)\n```\n\nExpected output:\n\n```text\nticket\n7\n2.5\nTrue\n```\n\n### Try a small change\n\nPoint to the string, integer, float and boolean in this example.\n\n## Text and numbers behave differently\n\nQuotes change the meaning of a number. With two strings, + joins text. With two numbers, + adds. Choose the type you need for the job.\n\n### Example — edit and run\n\n```python\nprint(\"4\" + \"2\")\nprint(4 + 2)\n```\n\nExpected output:\n\n```text\n42\n6\n```\n\n### Try a small change\n\nPredict what \"5\" + \"1\" will produce before trying it.\n\n## Convert number text\n\nCasting means changing a value to another type. int(\"4\") produces the whole number 4. float(\"4.5\") produces a decimal number. str(4) produces text. The original value changes only if you save the result.\n\n### Example — edit and run\n\n```python\ncount = \"4\"\nnumber = int(count)\nprint(number + 2)\n```\n\nExpected output:\n\n```text\n6\n```\n\n### Try a small change\n\nChange count to \"8\". The converted value should still support addition.\n\n## Avoid a type mismatch\n\nDo not join text directly to an integer with +. Convert the number with str(), or pass separate values to print with a comma. int() needs valid whole-number text: int(\"cat\") cannot work.\n\n### Example — edit and run\n\n```python\nage = 12\nprint(\"Age:\", age)\nprint(\"Age: \" + str(age))\n```\n\nExpected output:\n\n```text\nAge: 12\nAge: 12\n```\n\n### Try a small change\n\nTry changing age. Both instructions should show the same message.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nThe variables below hold \"12\" and \"3\" as text. Convert them to whole numbers, add them, and print 15.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 965,
     "video_end_sec": 1275,
@@ -229,518 +207,81 @@ begin
       }
     ],
     "challenge": {
-      "prompt": "Write add_numbers(left, right). Both inputs are text containing whole numbers, such as \"12\" and \"3\". Convert them to numbers and return their sum as a whole number.",
-      "function_name": "add_numbers",
-      "starter_code": "def add_numbers(left, right):\n    return 0\n",
+      "prompt": "The variables below hold \"12\" and \"3\" as text. Convert them to whole numbers, add them, and print 15.",
+      "function_name": "",
+      "starter_code": "left = \"12\"\nright = \"3\"\n# Convert the values and print their sum.\n",
       "examples": [
         {
-          "args": [
-            "12",
-            "3"
-          ],
-          "expected": 15
-        },
-        {
-          "args": [
-            "-4",
-            "9"
-          ],
-          "expected": 5
+          "args": [],
+          "expected": "15\n"
         }
       ],
       "tests": [
         {
-          "args": [
-            "12",
-            "3"
-          ],
-          "expected": 15
-        },
-        {
-          "args": [
-            "-4",
-            "9"
-          ],
-          "expected": 5
-        },
-        {
-          "args": [
-            "0",
-            "0"
-          ],
-          "expected": 0
-        },
-        {
-          "args": [
-            "100",
-            "-100"
-          ],
-          "expected": 0
+          "args": [],
+          "expected": "15\n"
         }
       ],
-      "test_code": "assert add_numbers('12', '3') == 15\nassert add_numbers('-4', '9') == 5\nassert add_numbers('0', '0') == 0\nassert add_numbers('100', '-100') == 0\n"
+      "test_code": ""
     },
     "quizzes": [
       {
-        "question": "What is \"2\" + \"3\"?",
+        "question": "Which value is text?",
+        "options": [
+          "15.0",
+          "\"15\"",
+          "15"
+        ],
+        "answer": 1,
+        "explanation": "Matching quotes make a string."
+      },
+      {
+        "question": "What does int(\"7\") produce?",
+        "options": [
+          "The whole number 7",
+          "The string \"7\"",
+          "The number 0"
+        ],
+        "answer": 0,
+        "explanation": "int converts valid whole-number text to an integer."
+      },
+      {
+        "question": "Predict the output.\n\nprint(\"2\" + \"3\")",
         "options": [
           "5",
-          "\"23\"",
-          "An error"
+          "6",
+          "23"
         ],
-        "answer": 1,
-        "explanation": "String addition concatenates."
+        "answer": 2,
+        "explanation": "Adding two strings joins their characters."
       },
       {
-        "question": "Which converts decimal text?",
+        "question": "Which value is a boolean?",
         "options": [
-          "float(\"2.5\")",
-          "int(\"2.5\")",
-          "bool(\"2.5\")"
-        ],
-        "answer": 0,
-        "explanation": "float accepts a decimal string."
-      },
-      {
-        "question": "What is int(3.9)?",
-        "options": [
-          "4",
-          "3",
-          "3.9"
-        ],
-        "answer": 1,
-        "explanation": "int truncates toward zero."
-      },
-      {
-        "question": "What is bool(\"\")?",
-        "options": [
-          "True",
+          "0.5",
           "False",
-          "An error"
+          "\"False\""
         ],
         "answer": 1,
-        "explanation": "An empty string is false."
+        "explanation": "False without quotes is one of the two boolean values."
       },
       {
-        "question": "What happens with int(\"cat\")?",
+        "question": "Which instruction shows Age: 12 safely?",
         "options": [
-          "0",
-          "ValueError",
-          "\"cat\""
-        ],
-        "answer": 1,
-        "explanation": "The text is not a valid integer."
-      }
-    ]
-  },
-  {
-    "slug": "arithmetic-functions",
-    "title": "Arithmetic & Functions",
-    "summary": "Do calculations and put them inside reusable functions.",
-    "doc_markdown": "# Arithmetic & Functions\n\nDo calculations and put them inside reusable functions.\n\n## What you will learn\n\n- Use Python’s number operators.\n- Write a function that returns a calculation.\n\n## Choose the right operator\n\nAn operator is a symbol that does a job. + adds, - subtracts, * multiplies, and / divides. // divides and rounds down to a whole number. % gives the remainder after division. ** means “to the power of.”\n\n```python\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)\n```\n\nYou should see:\n\n```text\n3.5\n3\n1\n8\n```\n\n## Use parentheses to make the order clear\n\nPython does multiplication and division before addition and subtraction. Parentheses run their calculation first. Read the two examples carefully: moving the parentheses changes the answer. Dividing by zero causes an error.\n\n```python\nprint(2 + 3 * 4)\nprint((2 + 3) * 4)\n```\n\nYou should see:\n\n```text\n14\n20\n```\n\n## Put a calculation in a function\n\nThe inputs named in a function definition are parameters. When the function is called, Python puts the supplied values into those names. The function calculates a result and returns it. The same function can work with many different values.\n\n```python\ndef rectangle_area(width, height):\n    return width * height\n\nprint(rectangle_area(4, 3))\n```\n\nYou should see:\n\n```text\n12\n```\n\n## Check your answer\n\nA pure function uses its inputs and returns an answer without changing anything outside itself. That makes it easy to test. assert means “this must be true.” If an assert is false, Python reports AssertionError. When the checks pass, there may be no output.\n\n```python\ndef double(n):\n    return n * 2\n\nassert double(4) == 8\nassert double(0) == 0\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nWork out a rectangle’s area on paper, then call the function with the same numbers. For the task, multiply quantity by price, then add delivery. Test a zero quantity and a zero delivery fee.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
-    "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
-    "video_start_sec": 2275,
-    "video_end_sec": 3106,
-    "video_segments": [
-      {
-        "title": "Arithmetic and math",
-        "start_sec": 2275,
-        "end_sec": 3106
-      },
-      {
-        "title": "Functions and return values",
-        "start_sec": 13932,
-        "end_sec": 14570
-      }
-    ],
-    "challenge": {
-      "prompt": "Write total_cost(quantity, price, delivery). Multiply quantity by price, add delivery, and return the answer. The inputs are whole numbers that are 0 or greater.",
-      "function_name": "total_cost",
-      "starter_code": "def total_cost(quantity, price, delivery):\n    return 0\n",
-      "examples": [
-        {
-          "args": [
-            3,
-            10,
-            5
-          ],
-          "expected": 35
-        },
-        {
-          "args": [
-            0,
-            10,
-            5
-          ],
-          "expected": 5
-        }
-      ],
-      "tests": [
-        {
-          "args": [
-            3,
-            10,
-            5
-          ],
-          "expected": 35
-        },
-        {
-          "args": [
-            0,
-            10,
-            5
-          ],
-          "expected": 5
-        },
-        {
-          "args": [
-            2,
-            7,
-            0
-          ],
-          "expected": 14
-        },
-        {
-          "args": [
-            1,
-            0,
-            0
-          ],
-          "expected": 0
-        }
-      ],
-      "test_code": "assert total_cost(3, 10, 5) == 35\nassert total_cost(0, 10, 5) == 5\nassert total_cost(2, 7, 0) == 14\nassert total_cost(1, 0, 0) == 0\n"
-    },
-    "quizzes": [
-      {
-        "question": "What is 7 % 2?",
-        "options": [
-          "3",
-          "1",
-          "3.5"
-        ],
-        "answer": 1,
-        "explanation": "The remainder after dividing by 2 is 1."
-      },
-      {
-        "question": "What is 2 + 3 * 4?",
-        "options": [
-          "20",
-          "14",
-          "24"
-        ],
-        "answer": 1,
-        "explanation": "Multiplication happens first."
-      },
-      {
-        "question": "Which raises 2 to a power?",
-        "options": [
-          "2 ^ 3",
-          "2 ** 3",
-          "2 // 3"
-        ],
-        "answer": 1,
-        "explanation": "Exponentiation uses **."
-      },
-      {
-        "question": "What does a function without return produce?",
-        "options": [
-          "0",
-          "None",
-          "False"
-        ],
-        "answer": 1,
-        "explanation": "Python implicitly returns None."
-      },
-      {
-        "question": "What defines a function?",
-        "options": [
-          "def",
-          "function",
-          "func"
+          "print(\"Age:\", 12)",
+          "print(\"Age: \" + 12)",
+          "print(Age: 12)"
         ],
         "answer": 0,
-        "explanation": "Use def followed by the name and parameters."
-      }
-    ]
-  },
-  {
-    "slug": "conditionals",
-    "title": "Conditionals & Logic",
-    "summary": "Let a program choose what to do.",
-    "doc_markdown": "# Conditionals & Logic\n\nLet a program choose what to do.\n\n## What you will learn\n\n- Compare values.\n- Use if, elif and else to choose one path.\n\n## Choose between two paths\n\nA condition is a question with a True or False answer. if runs its indented lines only when the answer is True. else runs when it is False. Put a colon at the end of the if and else lines, and indent their bodies with four spaces.\n\n```python\nscore = 72\nif score >= 50:\n    print(\"pass\")\nelse:\n    print(\"retry\")\n```\n\nYou should see:\n\n```text\npass\n```\n\n## Compare values\n\n== asks “are these equal?” != asks “are they different?” > means greater than and < means less than. >= and <= include equality. Remember: = stores a value, but == compares values.\n\n```python\nprint(3 == 3)\nprint(3 != 3)\nprint(18 >= 18)\n```\n\nYou should see:\n\n```text\nTrue\nFalse\nTrue\n```\n\n## Choose between more paths\n\nelif means “otherwise, check this condition.” Python checks the conditions from top to bottom and runs only the first matching branch. else handles the remaining case. In this example, a temperature of exactly 15 is cold because it is not greater than 15.\n\n```python\ndef temperature_label(value):\n    if value > 25:\n        return \"hot\"\n    elif value > 15:\n        return \"warm\"\n    else:\n        return \"cold\"\n\nprint(temperature_label(15))\n```\n\nYou should see:\n\n```text\ncold\n```\n\n## Combine questions\n\nand is true when both conditions are true. or is true when at least one is true. not changes True to False and False to True. Use these words to combine simple checks. Keep each condition easy to read.\n\n```python\nage = 20\nhas_id = True\nprint(age >= 18 and has_id)\nprint(not has_id)\n```\n\nYou should see:\n\n```text\nTrue\nFalse\n```\n\n## Try it yourself\n\nTry a score below 50, exactly 50 and above 50. Then write a function with three answers. For the task, check positive, negative and zero separately. A negative number is not the same as False.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
-    "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
-    "video_start_sec": 3106,
-    "video_end_sec": 3606,
-    "video_segments": [
-      {
-        "title": "If statements",
-        "start_sec": 3106,
-        "end_sec": 3606
-      },
-      {
-        "title": "Logical operators",
-        "start_sec": 4438,
-        "end_sec": 4888
-      }
-    ],
-    "challenge": {
-      "prompt": "Write sign_label(n). Return \"positive\" if n is above 0, \"negative\" if it is below 0, or \"zero\" if it is exactly 0.",
-      "function_name": "sign_label",
-      "starter_code": "def sign_label(n):\n    return \"\"\n",
-      "examples": [
-        {
-          "args": [
-            5
-          ],
-          "expected": "positive"
-        },
-        {
-          "args": [
-            -2
-          ],
-          "expected": "negative"
-        }
-      ],
-      "tests": [
-        {
-          "args": [
-            5
-          ],
-          "expected": "positive"
-        },
-        {
-          "args": [
-            -2
-          ],
-          "expected": "negative"
-        },
-        {
-          "args": [
-            0
-          ],
-          "expected": "zero"
-        },
-        {
-          "args": [
-            999
-          ],
-          "expected": "positive"
-        }
-      ],
-      "test_code": "assert sign_label(5) == 'positive'\nassert sign_label(-2) == 'negative'\nassert sign_label(0) == 'zero'\nassert sign_label(999) == 'positive'\n"
-    },
-    "quizzes": [
-      {
-        "question": "Which tests equality?",
-        "options": [
-          "=",
-          "==",
-          "=>"
-        ],
-        "answer": 1,
-        "explanation": "== compares values."
-      },
-      {
-        "question": "Does 50 >= 50 hold?",
-        "options": [
-          "True",
-          "False",
-          "None"
-        ],
-        "answer": 0,
-        "explanation": "The boundary is included."
-      },
-      {
-        "question": "When is elif checked?",
-        "options": [
-          "Always",
-          "After earlier conditions fail",
-          "After else"
-        ],
-        "answer": 1,
-        "explanation": "Branches are tested in order."
-      },
-      {
-        "question": "Which requires both conditions?",
-        "options": [
-          "or",
-          "and",
-          "not"
-        ],
-        "answer": 1,
-        "explanation": "and requires both to be true."
-      },
-      {
-        "question": "What is 3 != 3?",
-        "options": [
-          "True",
-          "False",
-          "3"
-        ],
-        "answer": 1,
-        "explanation": "Equal values are not unequal."
-      }
-    ]
-  },
-  {
-    "slug": "lists-and-loops",
-    "title": "Lists & Loops",
-    "summary": "Store several values and repeat a task for each one.",
-    "doc_markdown": "# Lists & Loops\n\nStore several values and repeat a task for each one.\n\n## What you will learn\n\n- Use lists and read their items.\n- Repeat with for and while loops.\n- Build a total as you go.\n\n## Keep values in a list\n\nA list holds several items in order. Use square brackets and separate the items with commas. The first position is 0, not 1. A position is called an index. -1 means the last item. len() counts the items, and append() adds one item at the end.\n\n```python\nscores = [90, 72, 48]\nprint(scores[0], scores[-1], len(scores))\nscores.append(100)\nprint(scores)\n```\n\nYou should see:\n\n```text\n90 48 3\n[90, 72, 48, 100]\n```\n\n## Repeat with for\n\nA loop repeats instructions. for visits each item in order. range(3) gives 0, 1 and 2; the ending number is not included. A running total starts before the loop and grows as each item is added.\n\n```python\nfor n in range(3):\n    print(n)\ntotal = 0\nfor score in [90, 72, 48]:\n    total += score\nprint(total)\n```\n\nYou should see:\n\n```text\n0\n1\n2\n210\n```\n\n## Repeat with while\n\nwhile repeats as long as its condition is True. Change something inside the loop so it can eventually stop. Here remaining gets smaller each time. break leaves a loop early. continue skips the rest of the current turn and starts the next one.\n\n```python\nremaining = 3\nwhile remaining > 0:\n    print(remaining)\n    remaining -= 1\n```\n\nYou should see:\n\n```text\n3\n2\n1\n```\n\n## Add only the values you want\n\nAn if inside a loop can choose which values to add. Put return after the loop so all items are checked. If you return inside the loop, the function ends too early. An empty list runs the loop zero times, so the starting total is the answer.\n\n```python\ndef sum_positive(numbers):\n    total = 0\n    for n in numbers:\n        if n > 0:\n            total += n\n    return total\n\nassert sum_positive([-2, 3, 4]) == 7\nassert sum_positive([]) == 0\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nWrite down the total after each item in a short list. Compare your notes with the code. For the task, an even number has remainder 0 when divided by 2. Test an empty list, odd numbers only, and negative even numbers.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
-    "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
-    "video_start_sec": 6715,
-    "video_end_sec": 7133,
-    "video_segments": [
-      {
-        "title": "While loops",
-        "start_sec": 6715,
-        "end_sec": 7133
-      },
-      {
-        "title": "For loops",
-        "start_sec": 7588,
-        "end_sec": 7893
-      },
-      {
-        "title": "Lists, sets and tuples",
-        "start_sec": 8583,
-        "end_sec": 9488
-      }
-    ],
-    "challenge": {
-      "prompt": "Write sum_evens(numbers). Look through the list and add only the even whole numbers. Return the total. Return 0 for an empty list. Negative even numbers count too.",
-      "function_name": "sum_evens",
-      "starter_code": "def sum_evens(numbers):\n    total = 0\n    # Accumulate the even numbers\n    return total\n",
-      "examples": [
-        {
-          "args": [
-            [
-              1,
-              2,
-              3,
-              4
-            ]
-          ],
-          "expected": 6
-        },
-        {
-          "args": [
-            []
-          ],
-          "expected": 0
-        }
-      ],
-      "tests": [
-        {
-          "args": [
-            [
-              1,
-              2,
-              3,
-              4
-            ]
-          ],
-          "expected": 6
-        },
-        {
-          "args": [
-            []
-          ],
-          "expected": 0
-        },
-        {
-          "args": [
-            [
-              2,
-              4,
-              6,
-              8
-            ]
-          ],
-          "expected": 20
-        },
-        {
-          "args": [
-            [
-              1,
-              3,
-              5
-            ]
-          ],
-          "expected": 0
-        },
-        {
-          "args": [
-            [
-              -2,
-              7,
-              10
-            ]
-          ],
-          "expected": 8
-        }
-      ],
-      "test_code": "assert sum_evens([1, 2, 3, 4]) == 6\nassert sum_evens([]) == 0\nassert sum_evens([2, 4, 6, 8]) == 20\nassert sum_evens([1, 3, 5]) == 0\nassert sum_evens([-2, 7, 10]) == 8\n"
-    },
-    "quizzes": [
-      {
-        "question": "What is the first list index?",
-        "options": [
-          "0",
-          "1",
-          "-1"
-        ],
-        "answer": 0,
-        "explanation": "Indexes begin at zero."
-      },
-      {
-        "question": "What does range(3) yield?",
-        "options": [
-          "1, 2, 3",
-          "0, 1, 2",
-          "0, 1, 2, 3"
-        ],
-        "answer": 1,
-        "explanation": "The stop value is excluded."
-      },
-      {
-        "question": "Which adds to a list?",
-        "options": [
-          "push",
-          "append",
-          "add"
-        ],
-        "answer": 1,
-        "explanation": "list.append adds one item."
-      },
-      {
-        "question": "How does a while loop terminate?",
-        "options": [
-          "Its condition becomes false or break runs",
-          "It always stops after 10 iterations",
-          "It cannot terminate"
-        ],
-        "answer": 0,
-        "explanation": "The loop needs a reachable exit."
-      },
-      {
-        "question": "Where should the accumulated total be returned?",
-        "options": [
-          "Before the loop",
-          "After the loop",
-          "Inside the first iteration"
-        ],
-        "answer": 1,
-        "explanation": "Return after visiting all items."
+        "explanation": "A comma lets print show text and a number together, separated by a space."
       }
     ]
   },
   {
     "slug": "strings-and-formatting",
-    "title": "Strings & Formatting",
-    "summary": "Work with names, messages and other text.",
-    "doc_markdown": "# Strings & Formatting\n\nWork with names, messages and other text.\n\n## What you will learn\n\n- Read part of a string.\n- Clean text and join words.\n- Show a number neatly.\n\n## Read part of some text\n\nA string is text made of characters. You can read a character by its index, starting at 0. A slice reads a range: word[1:4] takes positions 1, 2 and 3. The end position is left out. A negative step can read backwards.\n\n```python\nword = \"Python\"\nprint(word[0], word[-1])\nprint(word[1:4])\nprint(word[::-1])\n```\n\nYou should see:\n\n```text\nP n\nyth\nnohtyP\n```\n\n## Clean text without changing the original\n\nstrip() removes spaces and other blank characters at the start and end. lower() makes letters lowercase. Strings cannot be changed in place: these methods return new text. Save that result under a name if you want to use it later.\n\n```python\nraw = \"  Ada LOVELACE  \"\nclean = raw.strip().lower()\nprint(clean)\nprint(raw)\n```\n\nYou should see:\n\n```text\nada lovelace\n  Ada LOVELACE\n```\n\n## Split and join words\n\nsplit() makes a list of words. With no separator, it handles repeated spaces, tabs and new lines. join() puts strings together using a separator. \"-\".join(words) puts a dash between words. in checks whether a piece of text appears inside another string.\n\n```python\nwords = \"learn   Python today\".split()\nprint(words)\nprint(\"-\".join(words))\nprint(\"Python\" in \"learn Python\")\n```\n\nYou should see:\n\n```text\n['learn', 'Python', 'today']\nlearn-Python-today\nTrue\n```\n\n## Choose how a number looks\n\nIn an f-string, :.2f shows two decimal places. It changes how the number is displayed, not the stored number. This is useful for prices. Try a different price and predict the output before running it.\n\n```python\nprice = 12.5\nprint(f\"Total: {price:.2f}\")\n```\n\nYou should see:\n\n```text\nTotal: 12.50\n```\n\n## Try it yourself\n\nClean a name with extra spaces. Split it into words and join them with one space. For the task, make the letters lowercase too. Empty text should give empty text, not an error.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "title": "Working with Text",
+    "summary": "Read, join and clean short pieces of text.",
+    "doc_markdown": "# Working with Text\n\nRead, join and clean short pieces of text.\n\n## Text has characters\n\nA string is text made of characters: letters, spaces, digits or punctuation. len(text) counts the characters. A space counts too. You can use single or double quotes as long as they match.\n\n### Example — edit and run\n\n```python\nword = \"sun\"\nprint(len(word))\n```\n\nExpected output:\n\n```text\n3\n```\n\n### Try a small change\n\nChange word to \"sun rise\". Count the space when predicting its length.\n\n## Pick a character\n\nAn index is a position in a string. Python starts counting positions at 0. Square brackets select a character. Index 0 selects the first character, 1 the second, and so on.\n\n### Example — edit and run\n\n```python\nword = \"sun\"\nprint(word[0])\nprint(word[2])\n```\n\nExpected output:\n\n```text\ns\nn\n```\n\n### Try a small change\n\nTry index 1. Avoid index 3: this three-character string ends at index 2.\n\n## Join and format text\n\nUse + to join strings. A formatted string starts with f before the quote. Inside it, braces put a variable value into your message. This also works for numbers.\n\n### Example — edit and run\n\n```python\nname = \"Mina\"\nbooks = 2\nprint(f\"{name} has {books} books\")\n```\n\nExpected output:\n\n```text\nMina has 2 books\n```\n\n### Try a small change\n\nChange name and books, then run again.\n\n## Clean and change text\n\nA method is an action provided by a value. Write a dot, the method name and round brackets. strip() removes outside spaces. lower() changes letters to lowercase. upper() changes them to uppercase. Each returns new text, so save or print the result.\n\n### Example — edit and run\n\n```python\nname = \"  Mina  \"\nclean_name = name.strip()\nprint(clean_name.lower())\nprint(clean_name.upper())\n```\n\nExpected output:\n\n```text\nmina\nMINA\n```\n\n### Try a small change\n\nTry extra spaces at both ends. strip leaves spaces inside a name alone.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nClean the saved text \"  ADA  \" by removing outside spaces and changing it to lowercase. Print ada.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 5223,
     "video_end_sec": 5948,
@@ -762,109 +303,359 @@ begin
       }
     ],
     "challenge": {
-      "prompt": "Write normalize_name(text). Make all letters lowercase, remove blank space at the start and end, and put one space between words. If there are no words, return \"\".",
-      "function_name": "normalize_name",
-      "starter_code": "def normalize_name(text):\n    return \"\"\n",
+      "prompt": "Clean the saved text \"  ADA  \" by removing outside spaces and changing it to lowercase. Print ada.",
+      "function_name": "",
+      "starter_code": "name = \"  ADA  \"\n# Remove outside spaces, then make the text lowercase.\n# Print your result.\n",
       "examples": [
         {
-          "args": [
-            "  Ada   LOVELACE "
-          ],
-          "expected": "ada lovelace"
-        },
-        {
-          "args": [
-            "GRACE"
-          ],
-          "expected": "grace"
+          "args": [],
+          "expected": "ada\n"
         }
       ],
       "tests": [
         {
-          "args": [
-            "  Ada   LOVELACE "
-          ],
-          "expected": "ada lovelace"
-        },
-        {
-          "args": [
-            "GRACE"
-          ],
-          "expected": "grace"
-        },
-        {
-          "args": [
-            "  "
-          ],
-          "expected": ""
-        },
-        {
-          "args": [
-            "a\tb\nc"
-          ],
-          "expected": "a b c"
+          "args": [],
+          "expected": "ada\n"
         }
       ],
-      "test_code": "assert normalize_name('  Ada   LOVELACE ') == 'ada lovelace'\nassert normalize_name('GRACE') == 'grace'\nassert normalize_name('  ') == ''\nassert normalize_name('a\\tb\\nc') == 'a b c'\n"
+      "test_code": ""
     },
     "quizzes": [
       {
-        "question": "Does strip change the original string?",
+        "question": "What is the first index in a Python string?",
         "options": [
-          "Yes",
-          "No, it returns a new string",
-          "Only for long strings"
-        ],
-        "answer": 1,
-        "explanation": "Strings are immutable."
-      },
-      {
-        "question": "What does \"Python\"[1:3] return?",
-        "options": [
-          "Py",
-          "yt",
-          "yth"
-        ],
-        "answer": 1,
-        "explanation": "The stop index is excluded."
-      },
-      {
-        "question": "Which combines a list of strings?",
-        "options": [
-          "join",
-          "split",
-          "strip"
+          "0",
+          "1",
+          "-2"
         ],
         "answer": 0,
-        "explanation": "The separator string supplies join."
+        "explanation": "Python starts counting positions at zero."
       },
       {
-        "question": "What does .2f request?",
+        "question": "What is printed?\n\nprint(len(\"a b\"))",
         "options": [
-          "Two decimal places",
-          "Two characters",
-          "An integer"
+          "2",
+          "1",
+          "3"
         ],
-        "answer": 0,
-        "explanation": "It formats a float to two decimal places."
+        "answer": 2,
+        "explanation": "The space is also a character."
       },
       {
-        "question": "What does split() do with repeated spaces?",
+        "question": "Which action removes spaces at both ends?",
         "options": [
-          "Produces empty entries",
-          "Collapses whitespace separators",
-          "Raises an error"
+          "upper()",
+          "strip()",
+          "lower()"
         ],
         "answer": 1,
-        "explanation": "Without an explicit separator, whitespace runs act as one separator."
+        "explanation": "strip removes leading and trailing whitespace."
+      },
+      {
+        "question": "What is printed?\n\nname = \"Kai\"\nprint(f\"Hi {name}\")",
+        "options": [
+          "Hi Kai",
+          "Hi {name}",
+          "name"
+        ],
+        "answer": 0,
+        "explanation": "The f prefix allows the variable inside braces to be inserted."
+      },
+      {
+        "question": "Does text.lower() change the original variable by itself?",
+        "options": [
+          "Yes, always",
+          "It deletes the original text",
+          "No, use or save its returned text"
+        ],
+        "answer": 2,
+        "explanation": "Strings are not changed in place. Save the returned value if you need it later."
+      }
+    ]
+  },
+  {
+    "slug": "arithmetic-functions",
+    "title": "Numbers and Operators",
+    "summary": "Use simple calculations to solve a small problem.",
+    "doc_markdown": "# Numbers and Operators\n\nUse simple calculations to solve a small problem.\n\n## Four everyday operations\n\nAn operator is a symbol that performs an action on values. + adds, - subtracts, * multiplies, and / divides. Whole numbers do not need quotes. Division with / produces a decimal result.\n\n### Example — edit and run\n\n```python\nprint(6 + 2)\nprint(6 - 2)\nprint(6 * 2)\nprint(6 / 2)\n```\n\nExpected output:\n\n```text\n8\n4\n12\n3.0\n```\n\n### Try a small change\n\nTry different numbers and predict each result.\n\n## Choose the calculation order\n\nPython multiplies and divides before adding and subtracting. Round brackets group a part that should happen first. Write a calculation in small steps if that makes it easier to read.\n\n### Example — edit and run\n\n```python\nprint(2 + 3 * 4)\nprint((2 + 3) * 4)\n```\n\nExpected output:\n\n```text\n14\n20\n```\n\n### Try a small change\n\nExplain which part happens first in each line.\n\n## Remainders and whole groups\n\n// gives the whole-number part of a division for these positive numbers. % gives the remainder. ** raises a number to a power. A remainder of 0 when dividing by 2 means the number is even.\n\n### Example — edit and run\n\n```python\nprint(7 // 2)\nprint(7 % 2)\nprint(3 ** 2)\n```\n\nExpected output:\n\n```text\n3\n1\n9\n```\n\n### Try a small change\n\nImagine sharing seven apples into groups of two: three full groups, one left over.\n\n## Name each step\n\nUse variables to make a calculation understandable. Multiply the item count by the cost of one item, then add delivery. There is no need to define a custom function for this small program.\n\n### Example — edit and run\n\n```python\nquantity = 2\nprice = 8\nitem_cost = quantity * price\ndelivery = 3\nprint(item_cost + delivery)\n```\n\nExpected output:\n\n```text\n19\n```\n\n### Try a small change\n\nChange quantity to 4. Keep the calculation based on the variables.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nThree notebooks cost 10 each. Delivery costs 5. Use quantity, price and delivery to calculate and print the total cost, 35.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
+    "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+    "video_start_sec": 2275,
+    "video_end_sec": 3106,
+    "video_segments": [
+      {
+        "title": "Arithmetic and math",
+        "start_sec": 2275,
+        "end_sec": 3106
+      },
+      {
+        "title": "Functions and return values",
+        "start_sec": 13932,
+        "end_sec": 14570
+      }
+    ],
+    "challenge": {
+      "prompt": "Three notebooks cost 10 each. Delivery costs 5. Use quantity, price and delivery to calculate and print the total cost, 35.",
+      "function_name": "",
+      "starter_code": "quantity = 3\nprice = 10\ndelivery = 5\n# Calculate the item cost, add delivery, and print the result.\n",
+      "examples": [
+        {
+          "args": [],
+          "expected": "35\n"
+        }
+      ],
+      "tests": [
+        {
+          "args": [],
+          "expected": "35\n"
+        }
+      ],
+      "test_code": ""
+    },
+    "quizzes": [
+      {
+        "question": "Which symbol multiplies?",
+        "options": [
+          "x",
+          "+",
+          "*"
+        ],
+        "answer": 2,
+        "explanation": "Python uses * for multiplication."
+      },
+      {
+        "question": "Predict the result.\n\nprint(2 + 3 * 4)",
+        "options": [
+          "24",
+          "14",
+          "20"
+        ],
+        "answer": 1,
+        "explanation": "Multiplication runs before addition."
+      },
+      {
+        "question": "Which expression adds first?",
+        "options": [
+          "(2 + 3) * 4",
+          "2 + 3 * 4",
+          "2 + (3 * 4)"
+        ],
+        "answer": 0,
+        "explanation": "Brackets group the addition before multiplication."
+      },
+      {
+        "question": "What is the remainder of 7 divided by 2?",
+        "options": [
+          "3",
+          "3.5",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "7 % 2 is 1 because three full groups of two leave one."
+      },
+      {
+        "question": "What does / produce for 6 / 2?",
+        "options": [
+          "An error",
+          "3.0",
+          "3 with no decimal point"
+        ],
+        "answer": 1,
+        "explanation": "The / operator produces a float even when the division is exact."
+      }
+    ]
+  },
+  {
+    "slug": "conditionals",
+    "title": "Booleans and Decisions",
+    "summary": "Make your program choose what to do.",
+    "doc_markdown": "# Booleans and Decisions\n\nMake your program choose what to do.\n\n## Ask a yes or no question\n\nA comparison produces True or False. > means greater than; < means less than. == checks whether values are equal. != checks whether they differ. A single = saves a value instead of comparing it.\n\n### Example — edit and run\n\n```python\nage = 16\nprint(age >= 16)\nprint(age == 18)\n```\n\nExpected output:\n\n```text\nTrue\nFalse\n```\n\n### Try a small change\n\n>= means greater than or equal to. Change age to 18 and compare the results.\n\n## Run code only when true\n\nAn if statement checks a condition. Put a colon at the end of its heading. Move its body four spaces to the right. This indentation tells Python which instructions belong to the if. An unindented line after the body runs regardless of the choice.\n\n### Example — edit and run\n\n```python\nscore = 7\nif score >= 5:\n    print(\"Passed\")\nprint(\"Finished\")\n```\n\nExpected output:\n\n```text\nPassed\nFinished\n```\n\n### Try a small change\n\nChange score to 2. Finished still prints, because it is outside the if body.\n\n## Handle the other choice\n\nelse runs when the if condition was false. else also ends with a colon. Align else with if and indent its body by four spaces. Only one of these two bodies runs.\n\n### Example — edit and run\n\n```python\ntemperature = 12\nif temperature > 20:\n    print(\"Warm\")\nelse:\n    print(\"Cool\")\n```\n\nExpected output:\n\n```text\nCool\n```\n\n### Try a small change\n\nTry temperature = 25. Predict the new choice.\n\n## Add another choice\n\nelif means check another condition if the earlier one was false. Python takes the first true branch. else is the final fallback. and needs both conditions to be true; or needs at least one; not reverses a boolean.\n\n### Example — edit and run\n\n```python\nnumber = 0\nif number > 0:\n    print(\"positive\")\nelif number < 0:\n    print(\"negative\")\nelse:\n    print(\"zero\")\n```\n\nExpected output:\n\n```text\nzero\n```\n\n### Try a small change\n\nTry a positive number and then a negative number. Watch which branch runs.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nSet number to -2. Use if, elif and else to print positive, negative or zero for that number. The output for -2 should be negative.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
+    "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+    "video_start_sec": 3106,
+    "video_end_sec": 3606,
+    "video_segments": [
+      {
+        "title": "If statements",
+        "start_sec": 3106,
+        "end_sec": 3606
+      },
+      {
+        "title": "Logical operators",
+        "start_sec": 4438,
+        "end_sec": 4888
+      }
+    ],
+    "challenge": {
+      "prompt": "Set number to -2. Use if, elif and else to print positive, negative or zero for that number. The output for -2 should be negative.",
+      "function_name": "",
+      "starter_code": "number = -2\n# Check whether number is greater than 0.\n# Otherwise check whether it is less than 0.\n# Handle zero as the last choice.\n",
+      "examples": [
+        {
+          "args": [],
+          "expected": "negative\n"
+        }
+      ],
+      "tests": [
+        {
+          "args": [],
+          "expected": "negative\n"
+        }
+      ],
+      "test_code": ""
+    },
+    "quizzes": [
+      {
+        "question": "Which symbol compares two values for equality?",
+        "options": [
+          "=>",
+          "==",
+          "="
+        ],
+        "answer": 1,
+        "explanation": "== compares; = assigns."
+      },
+      {
+        "question": "What is printed?\n\nprint(3 > 8)",
+        "options": [
+          "False",
+          "True",
+          "3"
+        ],
+        "answer": 0,
+        "explanation": "Three is not greater than eight."
+      },
+      {
+        "question": "What belongs at the end of an if heading?",
+        "options": [
+          ";",
+          ".",
+          ":"
+        ],
+        "answer": 2,
+        "explanation": "A colon starts the indented body."
+      },
+      {
+        "question": "When does else run?",
+        "options": [
+          "Only for numbers",
+          "When all earlier conditions in that chain were false",
+          "After every if body"
+        ],
+        "answer": 1,
+        "explanation": "else is the fallback branch."
+      },
+      {
+        "question": "Why indent the line below if?",
+        "options": [
+          "To show it belongs to that choice",
+          "To turn it into a comment",
+          "To print spaces"
+        ],
+        "answer": 0,
+        "explanation": "Indentation groups the instructions controlled by if."
+      }
+    ]
+  },
+  {
+    "slug": "lists-and-loops",
+    "title": "Lists and Repetition",
+    "summary": "Store several values and work through them one at a time.",
+    "doc_markdown": "# Lists and Repetition\n\nStore several values and work through them one at a time.\n\n## Store a list\n\nA list holds several values in order. Put square brackets around the values and separate them with commas. Each value is an item. Like string positions, list indexes start at 0. len() counts items.\n\n### Example — edit and run\n\n```python\ncolors = [\"red\", \"blue\"]\nprint(colors[0])\nprint(len(colors))\n```\n\nExpected output:\n\n```text\nred\n2\n```\n\n### Try a small change\n\nAdd a third color, then predict len(colors).\n\n## Visit each item\n\nA for loop repeats instructions for each item in a collection. Here color is a variable that receives one item at a time. Put a colon at the end of the heading and indent the repeating body four spaces.\n\n### Example — edit and run\n\n```python\ncolors = [\"red\", \"blue\"]\nfor color in colors:\n    print(color)\n```\n\nExpected output:\n\n```text\nred\nblue\n```\n\n### Try a small change\n\nAdd green to the list. The same two-line loop will visit it too.\n\n## Repeat with numbers\n\nrange(3) gives 0, 1 and 2 for this loop. The stop value 3 is excluded. range(1, 4) starts at 1 and stops before 4. Use a loop to avoid writing the same instruction again and again.\n\n### Example — edit and run\n\n```python\nfor number in range(1, 4):\n    print(number)\n```\n\nExpected output:\n\n```text\n1\n2\n3\n```\n\n### Try a small change\n\nChange the stop value to 5. Which number will appear last?\n\n## Keep a running total\n\nStart a total at 0 before the loop. Each visit adds one number to the total. Print after the loop to see the final answer. A while loop is another kind of loop: it repeats while its condition is true. Always make sure it can stop.\n\n### Example — edit and run\n\n```python\nnumbers = [2, 3]\ntotal = 0\nfor number in numbers:\n    total = total + number\nprint(total)\n```\n\nExpected output:\n\n```text\n5\n```\n\n### Try a small change\n\nMove print inside the loop and compare the output. Then put it back outside.\n\n## A loop that stops\n\nA while loop checks its condition before every turn. Here count increases each time, so count < 3 eventually becomes false. A loop that never reaches a stopping condition keeps running; the lab stops very long runs so you can fix them.\n\n### Example — edit and run\n\n```python\ncount = 0\nwhile count < 3:\n    print(count)\n    count = count + 1\n```\n\nExpected output:\n\n```text\n0\n1\n2\n```\n\n### Try a small change\n\nChange the stop value to 2. Keep the update line so the loop ends.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nUse a for loop to add every number in [1, 2, 3, 4]. Print the final total once, after the loop.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
+    "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+    "video_start_sec": 6715,
+    "video_end_sec": 7133,
+    "video_segments": [
+      {
+        "title": "While loops",
+        "start_sec": 6715,
+        "end_sec": 7133
+      },
+      {
+        "title": "For loops",
+        "start_sec": 7588,
+        "end_sec": 7893
+      },
+      {
+        "title": "Lists, sets and tuples",
+        "start_sec": 8583,
+        "end_sec": 9488
+      }
+    ],
+    "challenge": {
+      "prompt": "Use a for loop to add every number in [1, 2, 3, 4]. Print the final total once, after the loop.",
+      "function_name": "",
+      "starter_code": "numbers = [1, 2, 3, 4]\ntotal = 0\n# Add each number to total in a loop.\n\n# Print the final total after the loop.\n",
+      "examples": [
+        {
+          "args": [],
+          "expected": "10\n"
+        }
+      ],
+      "tests": [
+        {
+          "args": [],
+          "expected": "10\n"
+        }
+      ],
+      "test_code": ""
+    },
+    "quizzes": [
+      {
+        "question": "What is the first item?\n\ncolors = [\"red\", \"blue\"]\nprint(colors[0])",
+        "options": [
+          "red",
+          "blue",
+          "0"
+        ],
+        "answer": 0,
+        "explanation": "Index 0 selects the first item."
+      },
+      {
+        "question": "What does a for loop do?",
+        "options": [
+          "Always runs exactly once",
+          "Creates a function",
+          "Repeats its body for each item"
+        ],
+        "answer": 2,
+        "explanation": "Each item is assigned to the loop variable in turn."
+      },
+      {
+        "question": "Which values does range(3) give?",
+        "options": [
+          "0, 1, 2, 3",
+          "0, 1, 2",
+          "1, 2, 3"
+        ],
+        "answer": 1,
+        "explanation": "The start defaults to 0 and the stop is excluded."
+      },
+      {
+        "question": "Where should total = 0 go when adding a list?",
+        "options": [
+          "Before the loop",
+          "Inside every turn",
+          "After print(total)"
+        ],
+        "answer": 0,
+        "explanation": "Starting once keeps earlier additions from being erased."
+      },
+      {
+        "question": "Why update count inside this while loop?",
+        "options": [
+          "To define a function",
+          "To add quotes",
+          "So the condition eventually becomes false"
+        ],
+        "answer": 2,
+        "explanation": "Without an update the condition may stay true forever."
       }
     ]
   },
   {
     "slug": "collections-and-mutation",
-    "title": "Collections & Mutation",
-    "summary": "Choose a collection and understand what happens when you change it.",
-    "doc_markdown": "# Collections & Mutation\n\nChoose a collection and understand what happens when you change it.\n\n## What you will learn\n\n- Compare lists, tuples and sets.\n- Avoid changing a list by accident.\n\n## Pick a useful collection\n\nA list is ordered and can change. A tuple is ordered but cannot change after it is made. A set keeps unique values, with no promised display order. Use list brackets [], tuple parentheses (), and set braces {}. An empty set needs set(); empty {} makes a dictionary.\n\n```python\npoint = (3, 4)\nnames = [\"Ada\", \"Grace\"]\nunique = {\"Ada\", \"Ada\", \"Grace\"}\nprint(point, names, sorted(unique))\n```\n\nYou should see:\n\n```text\n(3, 4) ['Ada', 'Grace'] ['Ada', 'Grace']\n```\n\n## Two names can point to one list\n\nb = a does not make a new list. Both names point to the same list, so changes through b also appear through a. copy() makes a separate outer list. If that list contains other lists, those inner lists may still be shared.\n\n```python\noriginal = [1, 2]\nalias = original\nalias.append(3)\ncopy = original.copy()\ncopy.append(4)\nprint(original)\nprint(copy)\n```\n\nYou should see:\n\n```text\n[1, 2, 3]\n[1, 2, 3, 4]\n```\n\n## Know which methods change a list\n\nappend adds one item. extend adds several. pop removes and returns an item. sorted(values) makes a new sorted list. values.sort() changes the original list and returns None. Do not write values = values.sort().\n\n```python\nvalues = [3, 1, 2]\nordered = sorted(values)\nlast = values.pop()\nprint(values, ordered, last)\n```\n\nYou should see:\n\n```text\n[3, 1] [1, 2, 3] 2\n```\n\n## Keep only the first of each value\n\nYou can build a result list and add a value only if it has not been seen yet. A set helps check membership. Keep the result in a list when the original order matters.\n\n```python\nseen = set()\nresult = []\nfor name in [\"Ada\", \"Grace\", \"Ada\"]:\n    if name not in seen:\n        seen.add(name)\n        result.append(name)\nprint(result)\n```\n\nYou should see:\n\n```text\n['Ada', 'Grace']\n```\n\n## Try it yourself\n\nMake two names for one list and change one of them. Then repeat using copy(). For the task, keep the first occurrence of each value and leave the input list unchanged.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "title": "Changing Lists, Tuples and Sets",
+    "summary": "Add items, keep a separate copy and recognize other collections.",
+    "doc_markdown": "# Changing Lists, Tuples and Sets\n\nAdd items, keep a separate copy and recognize other collections.\n\n## Add and change items\n\nA list can change after it is created. append(value) adds one item at the end. Assigning to an index replaces that item. This kind of change is called mutation.\n\n### Example — edit and run\n\n```python\nitems = [\"pen\"]\nitems.append(\"book\")\nitems[0] = \"pencil\"\nprint(items)\n```\n\nExpected output:\n\n```text\n['pencil', 'book']\n```\n\n### Try a small change\n\nAppend another item. Notice that append changes the list without returning a new list.\n\n## Check membership\n\nin checks whether a value is present. not in checks whether it is absent. These comparisons give booleans, so you can use them with if.\n\n### Example — edit and run\n\n```python\nitems = [\"pen\", \"book\"]\nprint(\"pen\" in items)\nprint(\"bag\" not in items)\n```\n\nExpected output:\n\n```text\nTrue\nTrue\n```\n\n### Try a small change\n\nTry an item that is missing and one that is present.\n\n## Make a separate list\n\nsecond = first gives two names for the same list. To make a separate list, use first.copy(). Changes to the separate copy do not change the original list of these simple text values.\n\n### Example — edit and run\n\n```python\nfirst = [\"pen\"]\nsecond = first.copy()\nsecond.append(\"book\")\nprint(first)\nprint(second)\n```\n\nExpected output:\n\n```text\n['pen']\n['pen', 'book']\n```\n\n### Try a small change\n\nRemove .copy() and compare what happens to first. Restore it afterward.\n\n## Choose another collection\n\nA tuple keeps items in order and cannot have its items replaced. Use round brackets with commas. A set keeps unique items; it does not promise a useful display order. Use braces for a nonempty set. An empty set is set(), because {} creates a dictionary.\n\n### Example — edit and run\n\n```python\npoint = (2, 5)\nprint(point[0])\ncolors = {\"red\", \"red\", \"blue\"}\nprint(len(colors))\n```\n\nExpected output:\n\n```text\n2\n2\n```\n\n### Try a small change\n\nThe repeated red counts only once in a set. Use a list when item order matters.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nStart with items = [\"pen\"]. Append \"book\", then append \"bag\". Print the resulting list.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 8583,
     "video_end_sec": 9488,
@@ -881,142 +672,81 @@ begin
       }
     ],
     "challenge": {
-      "prompt": "Write unique_in_order(values). Return a new list with only the first copy of each whole number. Keep the original order and do not change the input list.",
-      "function_name": "unique_in_order",
-      "starter_code": "def unique_in_order(values):\n    return []\n",
+      "prompt": "Start with items = [\"pen\"]. Append \"book\", then append \"bag\". Print the resulting list.",
+      "function_name": "",
+      "starter_code": "items = [\"pen\"]\n# Append book and bag, in that order.\n\n# Print items.\n",
       "examples": [
         {
-          "args": [
-            [
-              3,
-              1,
-              3,
-              2,
-              1
-            ]
-          ],
-          "expected": [
-            3,
-            1,
-            2
-          ]
-        },
-        {
-          "args": [
-            []
-          ],
-          "expected": []
+          "args": [],
+          "expected": "['pen', 'book', 'bag']\n"
         }
       ],
       "tests": [
         {
-          "args": [
-            [
-              3,
-              1,
-              3,
-              2,
-              1
-            ]
-          ],
-          "expected": [
-            3,
-            1,
-            2
-          ]
-        },
-        {
-          "args": [
-            []
-          ],
-          "expected": []
-        },
-        {
-          "args": [
-            [
-              1,
-              1,
-              1
-            ]
-          ],
-          "expected": [
-            1
-          ]
-        },
-        {
-          "args": [
-            [
-              -1,
-              0,
-              -1
-            ]
-          ],
-          "expected": [
-            -1,
-            0
-          ]
+          "args": [],
+          "expected": "['pen', 'book', 'bag']\n"
         }
       ],
-      "test_code": "assert unique_in_order([3, 1, 3, 2, 1]) == [3, 1, 2]\nassert unique_in_order([]) == []\nassert unique_in_order([1, 1, 1]) == [1]\nassert unique_in_order([-1, 0, -1]) == [-1, 0]\n"
+      "test_code": ""
     },
     "quizzes": [
       {
-        "question": "Which collection removes duplicates?",
+        "question": "What does append do?",
         "options": [
-          "list",
-          "tuple",
-          "set"
+          "Sorts all items",
+          "Makes a tuple",
+          "Adds one item at the end"
         ],
         "answer": 2,
-        "explanation": "Sets keep unique members."
+        "explanation": "append changes the existing list by adding an item."
       },
       {
-        "question": "What does b = a do for a list?",
+        "question": "What does \"pen\" in [\"pen\", \"book\"] produce?",
         "options": [
-          "Copies all values into a new list",
-          "Shares the same list reference",
-          "Creates a tuple"
+          "\"pen\"",
+          "True",
+          "False"
         ],
         "answer": 1,
-        "explanation": "Both names refer to one object."
+        "explanation": "The item is present, so the membership test is true."
       },
       {
-        "question": "Which returns a new sorted list?",
+        "question": "How do you make a separate copy of a simple list?",
         "options": [
-          "sorted(values)",
-          "values.sort()",
-          "values.append(1)"
+          "items.copy()",
+          "other = items",
+          "items.append(other)"
         ],
         "answer": 0,
-        "explanation": "sorted leaves the input unchanged."
+        "explanation": "copy makes a new list; assignment alone shares the same list."
       },
       {
-        "question": "How do you create an empty set?",
+        "question": "Which collection prevents replacing its items?",
         "options": [
-          "{}",
-          "set()",
-          "[]"
+          "A list",
+          "Every collection",
+          "A tuple"
         ],
-        "answer": 1,
-        "explanation": "Empty braces create a dictionary."
+        "answer": 2,
+        "explanation": "A tuple is immutable: its item references cannot be replaced."
       },
       {
-        "question": "What does list.sort() return?",
+        "question": "How many unique items are in {\"red\", \"red\", \"blue\"}?",
         "options": [
-          "The sorted list",
-          "None",
-          "True"
+          "1",
+          "2",
+          "3"
         ],
         "answer": 1,
-        "explanation": "It changes the list in place."
+        "explanation": "A set keeps only one copy of each equal value."
       }
     ]
   },
   {
     "slug": "dictionaries",
-    "title": "Dictionaries & Structured Data",
-    "summary": "Look up values by name instead of by position.",
-    "doc_markdown": "# Dictionaries & Structured Data\n\nLook up values by name instead of by position.\n\n## What you will learn\n\n- Store key/value pairs.\n- Handle a missing key.\n- Count repeated values.\n\n## Give each value a key\n\nA dictionary stores key/value pairs. In {\"name\": \"Ada\"}, \"name\" is the key and \"Ada\" is its value. Use the key to read or update the value. Each key appears only once. Setting the same key again replaces its old value.\n\n```python\nstudent = {\"name\": \"Ada\", \"score\": 90}\nprint(student[\"name\"])\nstudent[\"score\"] = 95\nprint(student)\n```\n\nYou should see:\n\n```text\nAda\n{'name': 'Ada', 'score': 95}\n```\n\n## Ask for a value safely\n\ndata[\"key\"] raises KeyError when the key is missing. data.get(\"key\", default) returns a default instead. in checks whether a key exists. It does not check the dictionary’s values. Use strings or numbers as keys; a list cannot be a key.\n\n```python\nstock = {\"apple\": 3}\nprint(stock.get(\"pear\", 0))\nprint(\"apple\" in stock)\nprint(3 in stock)\n```\n\nYou should see:\n\n```text\n0\nTrue\nFalse\n```\n\n## Read pairs in a loop\n\nitems() gives each key with its value. for name, score in scores.items() puts the two parts into two names. This is called unpacking. A list of dictionaries can hold several records, such as one dictionary for each student.\n\n```python\nscores = {\"Ada\": 90, \"Grace\": 95}\nfor name, score in scores.items():\n    print(name, score)\nrows = [{\"name\": \"Ada\", \"score\": 90}, {\"name\": \"Grace\", \"score\": 95}]\nprint(rows[1][\"name\"])\n```\n\nYou should see:\n\n```text\nAda 90\nGrace 95\nGrace\n```\n\n## Count one item at a time\n\nStart with an empty dictionary. For each word, read its current count or use 0 if it is missing. Add 1 and save the new count under the word’s key. This is the same running-total idea, but with a total for each key.\n\n```python\ncounts = {}\nfor fruit in [\"apple\", \"pear\", \"apple\"]:\n    counts[fruit] = counts.get(fruit, 0) + 1\nprint(counts)\n```\n\nYou should see:\n\n```text\n{'apple': 2, 'pear': 1}\n```\n\n## Try it yourself\n\nMake a dictionary for a student with a name and score. Update the score, then read a missing field with get(). For the task, count words exactly as given: \"A\" and \"a\" are different keys.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "title": "Dictionaries: Named Values",
+    "summary": "Look up and update values by their keys.",
+    "doc_markdown": "# Dictionaries: Named Values\n\nLook up and update values by their keys.\n\n## Store key and value pairs\n\nA dictionary connects keys to values. A key is a name used to find a value. Write braces around pairs, a colon between each key and value, and commas between pairs. Unlike a list index, a key can be meaningful text.\n\n### Example — edit and run\n\n```python\nstudent = {\"name\": \"Mina\", \"points\": 4}\nprint(student[\"name\"])\n```\n\nExpected output:\n\n```text\nMina\n```\n\n### Try a small change\n\nLook up points instead of name. Keep quotes around text keys.\n\n## Read and update a value\n\nSquare brackets with a key read its value. Assigning to that key changes the value. Assigning to a new key adds another pair. Keys are unique: setting the same key again replaces its value.\n\n### Example — edit and run\n\n```python\nstudent = {\"name\": \"Mina\", \"points\": 4}\nstudent[\"points\"] = 5\nstudent[\"city\"] = \"Pokhara\"\nprint(student[\"points\"])\n```\n\nExpected output:\n\n```text\n5\n```\n\n### Try a small change\n\nChange the points value again and print it.\n\n## Handle a missing key\n\nReading an absent key with square brackets raises KeyError. get(key, default) returns the saved value if present, or the default if missing. This is useful for a count that starts at zero.\n\n### Example — edit and run\n\n```python\ncounts = {\"pen\": 2}\nprint(counts.get(\"pen\", 0))\nprint(counts.get(\"book\", 0))\n```\n\nExpected output:\n\n```text\n2\n0\n```\n\n### Try a small change\n\nAdd book to the dictionary with a value of 1 and run again.\n\n## Visit keys and values\n\nA for loop over a dictionary visits its keys. Use the key to read each value. items() can give both key and value together; two variable names receive the pair on each turn.\n\n### Example — edit and run\n\n```python\nscores = {\"Mina\": 3, \"Kai\": 5}\nfor name, score in scores.items():\n    print(name, score)\n```\n\nExpected output:\n\n```text\nMina 3\nKai 5\n```\n\n### Try a small change\n\nAdd a third name. The loop visits each pair in insertion order.\n\n## Ready for the quiz and lab?\n\nYou should be able to explain the examples in your own words. Try changing a value without looking at the expected output first. Mistakes are part of practice.\n\nOpen Quiz to answer five questions about these ideas. Read the explanations after submitting. Then choose Continue to Lab.\n\n### Your lab task\n\nCreate a dictionary with name set to \"Ada\" and points set to 10. Print the name and then the points on separate lines.\n\nComplete the starter code. Run code lets you experiment; Submit solution checks and saves a passing answer. You can revisit any topic using the buttons above.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 11007,
     "video_end_sec": 11493,
@@ -1028,115 +758,73 @@ begin
       }
     ],
     "challenge": {
-      "prompt": "Write count_words(words). Return a dictionary showing how many times each word appears. Keep uppercase and lowercase words separate. An empty list gives an empty dictionary.",
-      "function_name": "count_words",
-      "starter_code": "def count_words(words):\n    return {}\n",
+      "prompt": "Create a dictionary with name set to \"Ada\" and points set to 10. Print the name and then the points on separate lines.",
+      "function_name": "",
+      "starter_code": "student = {\"name\": \"\", \"points\": 0}\n# Fill in the values above, then print each value by its key.\n",
       "examples": [
         {
-          "args": [
-            [
-              "a",
-              "b",
-              "a"
-            ]
-          ],
-          "expected": {
-            "a": 2,
-            "b": 1
-          }
-        },
-        {
-          "args": [
-            []
-          ],
-          "expected": {}
+          "args": [],
+          "expected": "Ada\n10\n"
         }
       ],
       "tests": [
         {
-          "args": [
-            [
-              "a",
-              "b",
-              "a"
-            ]
-          ],
-          "expected": {
-            "a": 2,
-            "b": 1
-          }
-        },
-        {
-          "args": [
-            []
-          ],
-          "expected": {}
-        },
-        {
-          "args": [
-            [
-              "A",
-              "a"
-            ]
-          ],
-          "expected": {
-            "A": 1,
-            "a": 1
-          }
+          "args": [],
+          "expected": "Ada\n10\n"
         }
       ],
-      "test_code": "assert count_words(['a', 'b', 'a']) == {'a': 2, 'b': 1}\nassert count_words([]) == {}\nassert count_words(['A', 'a']) == {'A': 1, 'a': 1}\n"
+      "test_code": ""
     },
     "quizzes": [
       {
-        "question": "What does in check on a dictionary?",
+        "question": "What is a dictionary key for?",
         "options": [
-          "Keys",
-          "Values only",
-          "Both automatically"
-        ],
-        "answer": 0,
-        "explanation": "Membership tests dictionary keys."
-      },
-      {
-        "question": "Which safely supplies a missing-key default?",
-        "options": [
-          "get",
-          "append",
-          "sort"
-        ],
-        "answer": 0,
-        "explanation": "get accepts a default as its second argument."
-      },
-      {
-        "question": "Can a list be a dictionary key?",
-        "options": [
-          "Yes",
-          "No",
-          "Only if empty"
+          "Ending a loop",
+          "Finding its associated value",
+          "Counting a list position only"
         ],
         "answer": 1,
-        "explanation": "Lists are mutable and unhashable."
+        "explanation": "A key identifies a value in a key/value pair."
       },
       {
-        "question": "What does items() yield?",
+        "question": "What is printed?\n\nstudent = {\"points\": 4}\nprint(student[\"points\"])",
         "options": [
-          "Only keys",
-          "Only values",
-          "Key/value pairs"
+          "4",
+          "points",
+          "0"
+        ],
+        "answer": 0,
+        "explanation": "The text key points selects its saved value."
+      },
+      {
+        "question": "What happens when you assign a new value to an existing key?",
+        "options": [
+          "A duplicate key is added",
+          "The dictionary is deleted",
+          "Its old value is replaced"
         ],
         "answer": 2,
-        "explanation": "Each pair can be unpacked."
+        "explanation": "Each dictionary key has one current value."
       },
       {
-        "question": "Assigning an existing key does what?",
+        "question": "What does {} create?",
         "options": [
-          "Adds a duplicate key",
-          "Replaces its value",
-          "Always fails"
+          "An empty tuple",
+          "An empty dictionary",
+          "An empty list"
         ],
         "answer": 1,
-        "explanation": "Each key has one value."
+        "explanation": "Use braces for a dictionary; an empty set needs set()."
+      },
+      {
+        "question": "What is printed?\n\ncounts = {}\nprint(counts.get(\"pen\", 0))",
+        "options": [
+          "0",
+          "pen",
+          "KeyError"
+        ],
+        "answer": 0,
+        "explanation": "get returns the supplied default when the key is missing."
       }
     ]
   },
@@ -1144,7 +832,7 @@ begin
     "slug": "functions-and-scope",
     "title": "Functions, Arguments & Scope",
     "summary": "Write small functions that are clear and easy to reuse.",
-    "doc_markdown": "# Functions, Arguments & Scope\n\nWrite small functions that are clear and easy to reuse.\n\n## What you will learn\n\n- Use default and named arguments.\n- Understand names inside a function.\n- Combine small functions.\n\n## Give each function one clear job\n\nA function is easier to understand when it does one job. Return the result of a calculation and let other code decide how to show it. A docstring is a short description inside triple quotes at the start of a function.\n\n```python\ndef subtotal(prices):\n    \"\"\"Return the sum of item prices.\"\"\"\n    return sum(prices)\n\nprint(subtotal([10, 20]))\n```\n\nYou should see:\n\n```text\n30\n```\n\n## Make some arguments optional\n\nA default value is used when the caller leaves out an argument. A keyword argument names the parameter, such as price=100. This can make a call easier to read. Avoid a list as a default: Python creates that default only once, so later calls may share the same list.\n\n```python\ndef price_after_discount(price, discount=0):\n    return price - discount\n\nprint(price_after_discount(100))\nprint(price_after_discount(discount=20, price=100))\n```\n\nYou should see:\n\n```text\n100\n80\n```\n\n## Keep temporary names inside the function\n\nA local variable belongs to the function that creates it. It does not change a separate outside variable with the same name. Prefer passing values in and returning results, rather than changing global variables that other code uses.\n\n```python\nscore = 10\ndef add_bonus(score, bonus):\n    new_score = score + bonus\n    return new_score\n\nprint(add_bonus(score, 5))\nprint(score)\n```\n\nYou should see:\n\n```text\n15\n10\n```\n\n## Use one result as the next input\n\nYou can pass the result of one function to another. In square(double(3)), double(3) runs first. Its result becomes the input to square(). Start with separate lines if nested calls are hard to follow.\n\n```python\ndef double(n):\n    return n * 2\n\ndef square(n):\n    return n * n\n\nassert square(double(3)) == 36\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nCall the same function twice with different values. Try both positional and named arguments. For the task, apply the percentage discount to the price, then add shipping. Test 0% and 100% discounts.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# Functions, Arguments & Scope\n\n## Start here\n\nMake a reusable calculation.\n\nA parameter is an input name in a definition. An argument is the actual value supplied in a call. A default is the value used when that argument is left out. A local variable belongs to the current call.\n\n### Build it in small steps\n\n1. Define a function with def and a name. Put input names inside the brackets.\n2. Indent the instructions by four spaces. A definition saves the instructions; it does not call them.\n3. Return a value to the caller. Use print outside the function when you want to see it.\n4. For checkout, work out the discount as price * percent / 100. Subtract it, then add shipping. Keep shipping=0 in the heading so callers can leave it out.\n\n\n## Your first function, step by step\n\nA function is a named group of instructions you can use again. You have already used Python’s built-in print(). Now you will make your own.\n\n```python\ndef double(number):\n    answer = number * 2\n    return answer\n\nresult = double(3)\nprint(result)\n```\n\nOutput: 6.\n\n1. `def` tells Python you are defining a function.\n2. `double` is the name you chose. Use letters and underscores, with no spaces.\n3. `(number)` names the input. This input name is called a parameter.\n4. The colon ends the heading. Indent the body by four spaces.\n5. `return` sends the answer back to the caller and ends this call. It does not show the answer on screen.\n6. `double(3)` calls the function with 3 as its input. Defining a function alone does not run its body.\n7. `print(result)` shows the returned answer.\n\nTry double(5). Predict 10, then run it. In this lesson’s lab, keep the function name and input names in the starter code so the checks can call your function. Replace pass with your instructions. `pass` is only an empty placeholder.\n\n\nWrite small functions that are clear and easy to reuse.\n\n## What you will learn\n\n- Use default and named arguments.\n- Understand names inside a function.\n- Combine small functions.\n\n## Give each function one clear job\n\nA function is easier to understand when it does one job. Return the result of a calculation and let other code decide how to show it. A docstring is a short description inside triple quotes at the start of a function.\n\n```python\ndef subtotal(prices):\n    \"\"\"Return the sum of item prices.\"\"\"\n    return sum(prices)\n\nprint(subtotal([10, 20]))\n```\n\nYou should see:\n\n```text\n30\n```\n\n## Make some arguments optional\n\nA default value is used when the caller leaves out an argument. A keyword argument names the parameter, such as price=100. This can make a call easier to read. Avoid a list as a default: Python creates that default only once, so later calls may share the same list.\n\n```python\ndef price_after_discount(price, discount=0):\n    return price - discount\n\nprint(price_after_discount(100))\nprint(price_after_discount(discount=20, price=100))\n```\n\nYou should see:\n\n```text\n100\n80\n```\n\n## Keep temporary names inside the function\n\nA local variable belongs to the function that creates it. It does not change a separate outside variable with the same name. Prefer passing values in and returning results, rather than changing global variables that other code uses.\n\n```python\nscore = 10\ndef add_bonus(score, bonus):\n    new_score = score + bonus\n    return new_score\n\nprint(add_bonus(score, 5))\nprint(score)\n```\n\nYou should see:\n\n```text\n15\n10\n```\n\n## Use one result as the next input\n\nYou can pass the result of one function to another. In square(double(3)), double(3) runs first. Its result becomes the input to square(). Start with separate lines if nested calls are hard to follow.\n\n```python\ndef double(n):\n    return n * 2\n\ndef square(n):\n    return n * n\n\nassert square(double(3)) == 36\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nCall the same function twice with different values. Try both positional and named arguments. For the task, apply the percentage discount to the price, then add shipping. Test 0% and 100% discounts.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 13932,
     "video_end_sec": 14570,
@@ -1282,7 +970,7 @@ begin
     "slug": "comprehensions",
     "title": "Comprehensions & Iteration",
     "summary": "Build new lists using a shorter form of a loop.",
-    "doc_markdown": "# Comprehensions & Iteration\n\nBuild new lists using a shorter form of a loop.\n\n## What you will learn\n\n- Transform and filter values.\n- Use enumerate and zip.\n\n## Write a short list-building loop\n\nA list comprehension makes a new list in one expression. Read [n * n for n in values] as “for each n in values, put n * n in the new list.” It does not change the input list. Use the longer loop until the short form feels clear.\n\n```python\nsquares = []\nfor n in [1, 2, 3]:\n    squares.append(n * n)\ncompact = [n * n for n in [1, 2, 3]]\nprint(squares, compact)\n```\n\nYou should see:\n\n```text\n[1, 4, 9] [1, 4, 9]\n```\n\n## Choose which values to keep\n\nAn if at the end of a comprehension filters the inputs. Only matching inputs go into the result. An if/else before the for does a different job: it chooses one of two results for every input.\n\n```python\nvalues = [-2, -1, 0, 1, 2]\npositive_squares = [n * n for n in values if n > 0]\nlabels = [\"even\" if n % 2 == 0 else \"odd\" for n in values]\nprint(positive_squares, labels)\n```\n\nYou should see:\n\n```text\n[1, 4] ['even', 'odd', 'even', 'odd', 'even']\n```\n\n## Get positions or pair up lists\n\nenumerate gives a position and a value together. You can start counting at 1 if that suits your display. zip pairs matching positions from two lists. It normally stops when the shorter list ends.\n\n```python\nfor position, name in enumerate([\"Ada\", \"Grace\"], start=1):\n    print(position, name)\nprint(list(zip([\"Ada\", \"Grace\"], [90, 95])))\n```\n\nYou should see:\n\n```text\n1 Ada\n2 Grace\n[('Ada', 90), ('Grace', 95)]\n```\n\n## Build dictionaries and sets too\n\nCurly braces can build a dictionary from key:value pairs or a set from individual values. Keep the expression short. If it is difficult to explain aloud, use an ordinary loop instead.\n\n```python\nlengths = {word: len(word) for word in [\"cat\", \"python\"]}\nremainders = {n % 2 for n in range(5)}\nprint(lengths, sorted(remainders))\n```\n\nYou should see:\n\n```text\n{'cat': 3, 'python': 6} [0, 1]\n```\n\n## Try it yourself\n\nRewrite one comprehension as a normal for loop and compare the answers. For the task, keep numbers that are zero or positive, then square them. Keep their original order.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# Comprehensions & Iteration\n\n## Start here\n\nA shorter way to build a list.\n\nA comprehension builds a collection from an expression and a loop. It is optional shorthand; a clear for loop is equally valid.\n\n### Build it in small steps\n\n1. First write a for loop that starts with an empty list.\n2. Use if to keep the numbers that are zero or greater.\n3. Append each kept number multiplied by itself.\n4. Only after that works, try a list comprehension. The result should be a new list.\n\n\nBuild new lists using a shorter form of a loop.\n\n## What you will learn\n\n- Transform and filter values.\n- Use enumerate and zip.\n\n## Write a short list-building loop\n\nA list comprehension makes a new list in one expression. Read [n * n for n in values] as “for each n in values, put n * n in the new list.” It does not change the input list. Use the longer loop until the short form feels clear.\n\n```python\nsquares = []\nfor n in [1, 2, 3]:\n    squares.append(n * n)\ncompact = [n * n for n in [1, 2, 3]]\nprint(squares, compact)\n```\n\nYou should see:\n\n```text\n[1, 4, 9] [1, 4, 9]\n```\n\n## Choose which values to keep\n\nAn if at the end of a comprehension filters the inputs. Only matching inputs go into the result. An if/else before the for does a different job: it chooses one of two results for every input.\n\n```python\nvalues = [-2, -1, 0, 1, 2]\npositive_squares = [n * n for n in values if n > 0]\nlabels = [\"even\" if n % 2 == 0 else \"odd\" for n in values]\nprint(positive_squares, labels)\n```\n\nYou should see:\n\n```text\n[1, 4] ['even', 'odd', 'even', 'odd', 'even']\n```\n\n## Get positions or pair up lists\n\nenumerate gives a position and a value together. You can start counting at 1 if that suits your display. zip pairs matching positions from two lists. It normally stops when the shorter list ends.\n\n```python\nfor position, name in enumerate([\"Ada\", \"Grace\"], start=1):\n    print(position, name)\nprint(list(zip([\"Ada\", \"Grace\"], [90, 95])))\n```\n\nYou should see:\n\n```text\n1 Ada\n2 Grace\n[('Ada', 90), ('Grace', 95)]\n```\n\n## Build dictionaries and sets too\n\nCurly braces can build a dictionary from key:value pairs or a set from individual values. Keep the expression short. If it is difficult to explain aloud, use an ordinary loop instead.\n\n```python\nlengths = {word: len(word) for word in [\"cat\", \"python\"]}\nremainders = {n % 2 for n in range(5)}\nprint(lengths, sorted(remainders))\n```\n\nYou should see:\n\n```text\n{'cat': 3, 'python': 6} [0, 1]\n```\n\n## Try it yourself\n\nRewrite one comprehension as a normal for loop and compare the answers. For the task, keep numbers that are zero or positive, then square them. Keep their original order.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 16233,
     "video_end_sec": 16624,
@@ -1430,7 +1118,7 @@ begin
     "slug": "modules-and-testing",
     "title": "Modules & Testing",
     "summary": "Reuse tools from modules and check your work with tests.",
-    "doc_markdown": "# Modules & Testing\n\nReuse tools from modules and check your work with tests.\n\n## What you will learn\n\n- Import a standard Python tool.\n- Understand a program’s starting point.\n- Use asserts to check results.\n\n## Use tools that come with Python\n\nA module is a group of Python code you can reuse. import math makes the math module available. math.sqrt() finds a square root. from math import floor brings one tool into your file. Avoid import * because it makes names harder to trace.\n\n```python\nimport math\nprint(math.sqrt(81))\nfrom math import floor\nprint(floor(3.9))\n```\n\nYou should see:\n\n```text\n9.0\n3\n```\n\n## Choose where a program starts\n\nIn a normal Python project you can put helpers in one file and import them from another. The if __name__ == \"__main__\" line means “run this part when this file is started directly.” It keeps that part from running just because another file imports it. This browser lab uses one file for each task.\n\n```python\ndef main():\n    print(\"Program entry point\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nYou should see:\n\n```text\nProgram entry point\n```\n\n## Write down results that must be true\n\nA test compares what your code does with what it should do. assert checks a condition and raises AssertionError if it is false. Cover usual inputs and values at the edges of the allowed range. Use explicit if checks for real user validation: asserts can be turned off outside the lab.\n\n```python\ndef clamp(value, low, high):\n    return min(max(value, low), high)\n\nassert clamp(-2, 0, 10) == 0\nassert clamp(5, 0, 10) == 5\nassert clamp(20, 0, 10) == 10\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Work through a failure\n\nRead the error message, find your line, and check the values used on that line. A temporary print() can help you see what is happening. Try to make the failing example as small as possible. Do not change an expected answer just to hide a bug.\n\n```python\nvalues = [4, 7, 2]\nprint(\"length:\", len(values))\nprint(\"sum:\", sum(values))\n```\n\nYou should see:\n\n```text\nlength: 3\nsum: 13\n```\n\n## Try it yourself\n\nAdd a new assert to the clamp example. Test a value below the range, one inside it and one above it. For the task, both ends of the allowed range are included.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# Modules & Testing\n\n## Start here\n\nReuse tools and check behavior.\n\nA module is a Python file containing reusable code. A boundary is the edge of an allowed range. Tests help you check those edges.\n\n### Build it in small steps\n\n1. An import makes code from a module available by name.\n2. A test is a small check of what your code should do. assert raises an error when its condition is false.\n3. For clamp, handle values below low, values above high, and values already between them.\n4. Try a boundary value exactly equal to low or high as well as a value in the middle.\n\n\nReuse tools from modules and check your work with tests.\n\n## What you will learn\n\n- Import a standard Python tool.\n- Understand a program’s starting point.\n- Use asserts to check results.\n\n## Use tools that come with Python\n\nA module is a group of Python code you can reuse. import math makes the math module available. math.sqrt() finds a square root. from math import floor brings one tool into your file. Avoid import * because it makes names harder to trace.\n\n```python\nimport math\nprint(math.sqrt(81))\nfrom math import floor\nprint(floor(3.9))\n```\n\nYou should see:\n\n```text\n9.0\n3\n```\n\n## Choose where a program starts\n\nIn a normal Python project you can put helpers in one file and import them from another. The if __name__ == \"__main__\" line means “run this part when this file is started directly.” It keeps that part from running just because another file imports it. This browser lab uses one file for each task.\n\n```python\ndef main():\n    print(\"Program entry point\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nYou should see:\n\n```text\nProgram entry point\n```\n\n## Write down results that must be true\n\nA test compares what your code does with what it should do. assert checks a condition and raises AssertionError if it is false. Cover usual inputs and values at the edges of the allowed range. Use explicit if checks for real user validation: asserts can be turned off outside the lab.\n\n```python\ndef clamp(value, low, high):\n    return min(max(value, low), high)\n\nassert clamp(-2, 0, 10) == 0\nassert clamp(5, 0, 10) == 5\nassert clamp(20, 0, 10) == 10\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Work through a failure\n\nRead the error message, find your line, and check the values used on that line. A temporary print() can help you see what is happening. Try to make the failing example as small as possible. Do not change an expected answer just to hide a bug.\n\n```python\nvalues = [4, 7, 2]\nprint(\"length:\", len(values))\nprint(\"sum:\", sum(values))\n```\n\nYou should see:\n\n```text\nlength: 3\nsum: 13\n```\n\n## Try it yourself\n\nAdd a new assert to the clamp example. Test a value below the range, one inside it and one above it. For the task, both ends of the allowed range are included.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 18133,
     "video_end_sec": 18531,
@@ -1569,7 +1257,7 @@ begin
     "slug": "errors-and-validation",
     "title": "Exceptions & Validation",
     "summary": "Understand errors and handle the ones you expect.",
-    "doc_markdown": "# Exceptions & Validation\n\nUnderstand errors and handle the ones you expect.\n\n## What you will learn\n\n- Read an error message.\n- Use try/except.\n- Reject invalid values clearly.\n\n## Learn the error name\n\nAn exception is Python’s way of reporting a problem while code runs. ValueError often means the type is usable but the value is not, such as int(\"cat\"). TypeError often means the wrong kind of value was used. A traceback shows where the problem happened. Start with the last error line, then look for your code’s line number.\n\n```python\nprint(int(\"42\"))\nprint(type(\"42\"))\n```\n\nYou should see:\n\n```text\n42\n<class 'str'>\n```\n\n## Handle a known failure\n\nPut an operation that may fail inside try. An except block says what to do for a particular error. Keep the try block small. Catch only the error you expect so other bugs still show up.\n\n```python\ndef parse_integer(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n\nprint(parse_integer(\"12\"))\nprint(parse_integer(\"cat\"))\n```\n\nYou should see:\n\n```text\n12\nNone\n```\n\n## Say when an argument is not allowed\n\nraise ValueError(\"message\") reports a bad value clearly. Check the input before changing stored data. This way a failed operation does not leave an object partly changed.\n\n```python\ndef rectangle_area(width, height):\n    if width < 0 or height < 0:\n        raise ValueError(\"Dimensions must be nonnegative\")\n    return width * height\n\nprint(rectangle_area(3, 4))\n```\n\nYou should see:\n\n```text\n12\n```\n\n## Know which parts run\n\nelse runs if the try block finishes without an error. finally runs after success or failure, often to clean up. Do not return from finally because that can hide an error. You do not need all these parts for every try block.\n\n```python\ntry:\n    value = int(\"7\")\nexcept ValueError:\n    print(\"Invalid number\")\nelse:\n    print(value * 2)\nfinally:\n    print(\"Attempt finished\")\n```\n\nYou should see:\n\n```text\n14\nAttempt finished\n```\n\n## Try it yourself\n\nCall the parsing example with \"12\" and \"cat\". Explain why the answers differ. For the task, return None for invalid or negative whole-number text. Zero is a valid answer; do not mistake it for a failure.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# Exceptions & Validation\n\n## Start here\n\nHandle an expected failure.\n\nAn exception reports a problem while a program runs. Validation checks whether a value is allowed. None means no value; it is not the text \"None\".\n\n### Build it in small steps\n\n1. Put the conversion int(text) inside try.\n2. Use except ValueError for text that cannot be converted.\n3. Return None for invalid text or a negative number. Return the number otherwise.\n4. Try valid text, zero, negative text and words.\n\n\nUnderstand errors and handle the ones you expect.\n\n## What you will learn\n\n- Read an error message.\n- Use try/except.\n- Reject invalid values clearly.\n\n## Learn the error name\n\nAn exception is Python’s way of reporting a problem while code runs. ValueError often means the type is usable but the value is not, such as int(\"cat\"). TypeError often means the wrong kind of value was used. A traceback shows where the problem happened. Start with the last error line, then look for your code’s line number.\n\n```python\nprint(int(\"42\"))\nprint(type(\"42\"))\n```\n\nYou should see:\n\n```text\n42\n<class 'str'>\n```\n\n## Handle a known failure\n\nPut an operation that may fail inside try. An except block says what to do for a particular error. Keep the try block small. Catch only the error you expect so other bugs still show up.\n\n```python\ndef parse_integer(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\n\nprint(parse_integer(\"12\"))\nprint(parse_integer(\"cat\"))\n```\n\nYou should see:\n\n```text\n12\nNone\n```\n\n## Say when an argument is not allowed\n\nraise ValueError(\"message\") reports a bad value clearly. Check the input before changing stored data. This way a failed operation does not leave an object partly changed.\n\n```python\ndef rectangle_area(width, height):\n    if width < 0 or height < 0:\n        raise ValueError(\"Dimensions must be nonnegative\")\n    return width * height\n\nprint(rectangle_area(3, 4))\n```\n\nYou should see:\n\n```text\n12\n```\n\n## Know which parts run\n\nelse runs if the try block finishes without an error. finally runs after success or failure, often to clean up. Do not return from finally because that can hide an error. You do not need all these parts for every try block.\n\n```python\ntry:\n    value = int(\"7\")\nexcept ValueError:\n    print(\"Invalid number\")\nelse:\n    print(value * 2)\nfinally:\n    print(\"Attempt finished\")\n```\n\nYou should see:\n\n```text\n14\nAttempt finished\n```\n\n## Try it yourself\n\nCall the parsing example with \"12\" and \"cat\". Explain why the answers differ. For the task, return None for invalid or negative whole-number text. Zero is a valid answer; do not mistake it for a failure.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 29697,
     "video_end_sec": 30046,
@@ -1695,7 +1383,7 @@ begin
     "slug": "files-and-json",
     "title": "Files, JSON & Persistence",
     "summary": "Save data as text and read it back.",
-    "doc_markdown": "# Files, JSON & Persistence\n\nSave data as text and read it back.\n\n## What you will learn\n\n- Open and close a file safely.\n- Change dictionaries and lists into JSON text.\n- Know what the browser can keep.\n\n## Save text in a file\n\nA file keeps data outside a Python variable. with open(...) opens a file for the indented block and closes it when the block ends. \"w\" means write and \"r\" means read. encoding=\"utf-8\" tells Python how text is stored. In this lab the file lives inside a temporary browser workspace, not directly in your Documents folder.\n\n```python\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python practice\\n\")\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())\n```\n\nYou should see:\n\n```text\nPython practice\n```\n\n## Turn data into JSON text\n\nJSON is a text format for simple data such as dictionaries, lists, strings and numbers. json.dumps turns data into text. json.loads reads that text back into Python values. A custom object needs to be turned into a dictionary or another supported value first.\n\n```python\nimport json\nrecord = {\"name\": \"Ada\", \"scores\": [80, 95]}\ntext = json.dumps(record)\nrestored = json.loads(text)\nprint(restored[\"name\"], restored[\"scores\"])\n```\n\nYou should see:\n\n```text\nAda [80, 95]\n```\n\n## Check a save-and-load round trip\n\nA round trip means saving data, then loading it again. Check that the loaded result matches what you saved. Parsing valid JSON is only the first step: a real app must also check that required fields and values are correct. Never use eval to read saved data.\n\n```python\nimport json\nrows = [{\"title\": \"Practice\", \"done\": False}]\nencoded = json.dumps(rows)\nassert json.loads(encoded) == rows\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nRun the file example and then the JSON examples. Remember that \"w\" overwrites a file, \"a\" appends, and a missing file opened with \"r\" causes FileNotFoundError. Download or export data if you need it after the browser workspace is reset. For the task, read the JSON scores and add them.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# Files, JSON & Persistence\n\n## Start here\n\nRead structured text.\n\nSerialization means converting values into a storage format. Parsing means reading a format into useful values. JSON object keys use double quotes.\n\n### Build it in small steps\n\n1. JSON is text for storing structured data, such as names and scores.\n2. Import json and call json.loads(text) to get Python values from JSON text.\n3. The lab receives text directly. Do not ask for input or open a file.\n4. Add the values in the resulting dictionary. An empty dictionary should give zero.\n\n\nSave data as text and read it back.\n\n## What you will learn\n\n- Open and close a file safely.\n- Change dictionaries and lists into JSON text.\n- Know what the browser can keep.\n\n## Save text in a file\n\nA file keeps data outside a Python variable. with open(...) opens a file for the indented block and closes it when the block ends. \"w\" means write and \"r\" means read. encoding=\"utf-8\" tells Python how text is stored. In this lab the file lives inside a temporary browser workspace, not directly in your Documents folder.\n\n```python\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python practice\\n\")\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())\n```\n\nYou should see:\n\n```text\nPython practice\n```\n\n## Turn data into JSON text\n\nJSON is a text format for simple data such as dictionaries, lists, strings and numbers. json.dumps turns data into text. json.loads reads that text back into Python values. A custom object needs to be turned into a dictionary or another supported value first.\n\n```python\nimport json\nrecord = {\"name\": \"Ada\", \"scores\": [80, 95]}\ntext = json.dumps(record)\nrestored = json.loads(text)\nprint(restored[\"name\"], restored[\"scores\"])\n```\n\nYou should see:\n\n```text\nAda [80, 95]\n```\n\n## Check a save-and-load round trip\n\nA round trip means saving data, then loading it again. Check that the loaded result matches what you saved. Parsing valid JSON is only the first step: a real app must also check that required fields and values are correct. Never use eval to read saved data.\n\n```python\nimport json\nrows = [{\"title\": \"Practice\", \"done\": False}]\nencoded = json.dumps(rows)\nassert json.loads(encoded) == rows\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nRun the file example and then the JSON examples. Remember that \"w\" overwrites a file, \"a\" appends, and a missing file opened with \"r\" causes FileNotFoundError. Download or export data if you need it after the browser workspace is reset. For the task, read the JSON scores and add them.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 30467,
     "video_end_sec": 31293,
@@ -1808,7 +1496,7 @@ begin
     "slug": "classes-and-objects",
     "title": "OOP: Classes & Objects",
     "summary": "Keep related data and actions together using classes.",
-    "doc_markdown": "# OOP: Classes & Objects\n\nKeep related data and actions together using classes.\n\n## What you will learn\n\n- Make a class and create objects.\n- Store separate data on each object.\n- Call methods with self.\n\n## Create an object from a class\n\nOOP means object-oriented programming. It is a way to organize code around objects. A class is a plan for a kind of object; an instance is one object made from that plan. Book is a plan, while first and second are two different books. __init__ sets up each new object. self means “this object.”\n\n```python\nclass Book:\n    def __init__(self, title):\n        self.title = title\n        self.borrowed = False\n\nfirst = Book(\"Python Basics\")\nsecond = Book(\"Clean Code\")\nprint(first.title, second.title)\n```\n\nYou should see:\n\n```text\nPython Basics Clean Code\n```\n\n## Give the object its own actions\n\nA method is a function inside a class. Python passes the object as self when you call its method. self.value reads or changes that object’s value. Each call to counter.increment() changes the same counter, so the next call sees the updated value.\n\n```python\nclass Counter:\n    def __init__(self, start=0):\n        self.value = start\n\n    def increment(self):\n        self.value += 1\n        return self.value\n\ncounter = Counter(4)\nprint(counter.increment())\nprint(counter.increment())\n```\n\nYou should see:\n\n```text\n5\n6\n```\n\n## Keep objects independent\n\nCreate lists on self inside __init__ when each object needs its own list. A list defined directly on the class can be shared by all its objects. In the example, changing first.notes must not change second.notes.\n\n```python\nclass Notebook:\n    def __init__(self):\n        self.notes = []\n\nfirst = Notebook()\nsecond = Notebook()\nfirst.notes.append(\"Learn classes\")\nassert second.notes == []\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nMake two counters with different starting values. Increment one and check that the other does not change. For the task, fill in Counter.increment(), then make counter_after use one Counter object for the requested number of steps.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# OOP: Classes & Objects\n\n## Start here\n\nBuild your first object.\n\nAn attribute is a named value on an object. A method is an action on the object. Different Counter objects keep separate values.\n\n### Build it in small steps\n\n1. A class describes data and actions that belong together. An object is one instance created from that class.\n2. __init__ sets up a new object. self means the current object. self.value stores data on that object.\n3. A method is a function in a class. Calling counter.increment() should update that counter.\n4. In the helper, create one Counter and call increment in a loop before returning its final value.\n\n\nKeep related data and actions together using classes.\n\n## What you will learn\n\n- Make a class and create objects.\n- Store separate data on each object.\n- Call methods with self.\n\n## Create an object from a class\n\nOOP means object-oriented programming. It is a way to organize code around objects. A class is a plan for a kind of object; an instance is one object made from that plan. Book is a plan, while first and second are two different books. __init__ sets up each new object. self means “this object.”\n\n```python\nclass Book:\n    def __init__(self, title):\n        self.title = title\n        self.borrowed = False\n\nfirst = Book(\"Python Basics\")\nsecond = Book(\"Clean Code\")\nprint(first.title, second.title)\n```\n\nYou should see:\n\n```text\nPython Basics Clean Code\n```\n\n## Give the object its own actions\n\nA method is a function inside a class. Python passes the object as self when you call its method. self.value reads or changes that object’s value. Each call to counter.increment() changes the same counter, so the next call sees the updated value.\n\n```python\nclass Counter:\n    def __init__(self, start=0):\n        self.value = start\n\n    def increment(self):\n        self.value += 1\n        return self.value\n\ncounter = Counter(4)\nprint(counter.increment())\nprint(counter.increment())\n```\n\nYou should see:\n\n```text\n5\n6\n```\n\n## Keep objects independent\n\nCreate lists on self inside __init__ when each object needs its own list. A list defined directly on the class can be shared by all its objects. In the example, changing first.notes must not change second.notes.\n\n```python\nclass Notebook:\n    def __init__(self):\n        self.notes = []\n\nfirst = Notebook()\nsecond = Notebook()\nfirst.notes.append(\"Learn classes\")\nassert second.notes == []\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nMake two counters with different starting values. Increment one and check that the other does not change. For the task, fill in Counter.increment(), then make counter_after use one Counter object for the requested number of steps.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 23552,
     "video_end_sec": 24290,
@@ -1928,7 +1616,7 @@ begin
     "slug": "inheritance-and-super",
     "title": "OOP: Inheritance & super()",
     "summary": "Make a more specific class from a general one.",
-    "doc_markdown": "# OOP: Inheritance & super()\n\nMake a more specific class from a general one.\n\n## What you will learn\n\n- Reuse a parent class.\n- Use super() and change one method.\n\n## Reuse a parent’s behavior\n\nInheritance means one class builds on another class. The original class is the parent or base class. The new class is the child. Dog(Animal) means a Dog is a kind of Animal. A Dog can use the parent’s methods without copying them. Use inheritance only when “is a kind of” makes sense.\n\n```python\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def describe(self):\n        return f\"Animal: {self.name}\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"woof\"\n\ndog = Dog(\"Milo\")\nprint(dog.describe(), dog.speak())\n```\n\nYou should see:\n\n```text\nAnimal: Milo woof\n```\n\n## Set up both parent and child data\n\nIf a child has its own __init__, use super().__init__(...) to run the parent’s setup too. Then add the child’s extra data. This keeps shared setup in one place.\n\n```python\nclass Item:\n    def __init__(self, price):\n        self.price = price\n\nclass DiscountedItem(Item):\n    def __init__(self, price, discount):\n        super().__init__(price)\n        self.discount = discount\n\n    def total(self):\n        return self.price - self.discount\n\nprint(DiscountedItem(100, 20).total())\n```\n\nYou should see:\n\n```text\n80\n```\n\n## Change a method in the child\n\nOverriding means giving the child a method with the same name as a parent method. The child’s version is used for a child object. super().render() calls the parent’s version when you want to add to its result rather than replace it completely.\n\n```python\nclass Message:\n    def render(self):\n        return \"Hello\"\n\nclass ExcitedMessage(Message):\n    def render(self):\n        return super().render() + \"!\"\n\nassert ExcitedMessage().render() == \"Hello!\"\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nCreate an Animal and a Dog and try their methods. Add a child method that calls the parent’s method and adds extra text. For the task, let Product store the price and let DiscountedProduct calculate the reduced price.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# OOP: Inheritance & super()\n\n## Start here\n\nExtend an existing class.\n\nInheritance lets a child class reuse behavior from a parent. Overriding means providing a new version of a parent method.\n\n### Build it in small steps\n\n1. Read the parent Product class first. Find where price is stored.\n2. The child DiscountedProduct adds a percentage discount.\n3. super() lets the child use the parent initialization instead of copying it.\n4. The child total method should return the reduced price. Do not print it instead.\n\n\nMake a more specific class from a general one.\n\n## What you will learn\n\n- Reuse a parent class.\n- Use super() and change one method.\n\n## Reuse a parent’s behavior\n\nInheritance means one class builds on another class. The original class is the parent or base class. The new class is the child. Dog(Animal) means a Dog is a kind of Animal. A Dog can use the parent’s methods without copying them. Use inheritance only when “is a kind of” makes sense.\n\n```python\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def describe(self):\n        return f\"Animal: {self.name}\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"woof\"\n\ndog = Dog(\"Milo\")\nprint(dog.describe(), dog.speak())\n```\n\nYou should see:\n\n```text\nAnimal: Milo woof\n```\n\n## Set up both parent and child data\n\nIf a child has its own __init__, use super().__init__(...) to run the parent’s setup too. Then add the child’s extra data. This keeps shared setup in one place.\n\n```python\nclass Item:\n    def __init__(self, price):\n        self.price = price\n\nclass DiscountedItem(Item):\n    def __init__(self, price, discount):\n        super().__init__(price)\n        self.discount = discount\n\n    def total(self):\n        return self.price - self.discount\n\nprint(DiscountedItem(100, 20).total())\n```\n\nYou should see:\n\n```text\n80\n```\n\n## Change a method in the child\n\nOverriding means giving the child a method with the same name as a parent method. The child’s version is used for a child object. super().render() calls the parent’s version when you want to add to its result rather than replace it completely.\n\n```python\nclass Message:\n    def render(self):\n        return \"Hello\"\n\nclass ExcitedMessage(Message):\n    def render(self):\n        return super().render() + \"!\"\n\nassert ExcitedMessage().render() == \"Hello!\"\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Try it yourself\n\nCreate an Animal and a Dog and try their methods. Add a child method that calls the parent’s method and adds extra text. For the task, let Product store the price and let DiscountedProduct calculate the reduced price.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 24786,
     "video_end_sec": 25202,
@@ -2046,7 +1734,7 @@ begin
     "slug": "polymorphism-and-composition",
     "title": "OOP: Polymorphism & Composition",
     "summary": "Let different objects support the same action, and build objects from smaller parts.",
-    "doc_markdown": "# OOP: Polymorphism & Composition\n\nLet different objects support the same action, and build objects from smaller parts.\n\n## What you will learn\n\n- Use one method name for different kinds of objects.\n- Use composition for “has a” relationships.\n\n## Call the same action on different objects\n\nPolymorphism is a long word for a simple idea: different objects can answer the same method call in their own way. Both notices have render(), so the loop can call render() without knowing which kind it has.\n\n```python\nclass EmailNotice:\n    def render(self):\n        return \"Email ready\"\n\nclass TextNotice:\n    def render(self):\n        return \"Text ready\"\n\nfor notice in [EmailNotice(), TextNotice()]:\n    print(notice.render())\n```\n\nYou should see:\n\n```text\nEmail ready\nText ready\n```\n\n## Ask what an object can do\n\nDuck typing means the needed action matters more than the object’s exact class. render_all works with any object that has a suitable render() method. Keep the expected arguments and returned values consistent.\n\n```python\ndef render_all(notices):\n    return [notice.render() for notice in notices]\n\nclass ShortNotice:\n    def render(self):\n        return \"Ready\"\n\nassert render_all([ShortNotice()]) == [\"Ready\"]\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Put small objects inside a larger object\n\nComposition means an object uses other objects as parts. A Basket has LineItems; it is not a kind of LineItem. Store the items on the basket, then let the basket ask each item for its price. This is often simpler than inheritance.\n\n```python\nclass LineItem:\n    def __init__(self, price):\n        self.price = price\n\nclass Basket:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\nbasket = Basket()\nbasket.add(LineItem(12))\nprint(basket.total())\n```\n\nYou should see:\n\n```text\n12\n```\n\n## Try it yourself\n\nWrite a second kind of notice and use it in the same loop. For the task, make each LineItem calculate price times quantity, then make Basket add all the item totals. An empty basket should total zero.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# OOP: Polymorphism & Composition\n\n## Start here\n\nCombine small objects.\n\nPolymorphism lets code call the same action name on objects with different implementations. Composition builds larger behavior from smaller objects.\n\n### Build it in small steps\n\n1. Make one LineItem responsible for its own price times quantity.\n2. Make Basket hold the LineItems. This is composition: one object contains others.\n3. Ask each item for total() and add the returned values.\n4. An empty basket has no item totals, so return zero.\n\n\nLet different objects support the same action, and build objects from smaller parts.\n\n## What you will learn\n\n- Use one method name for different kinds of objects.\n- Use composition for “has a” relationships.\n\n## Call the same action on different objects\n\nPolymorphism is a long word for a simple idea: different objects can answer the same method call in their own way. Both notices have render(), so the loop can call render() without knowing which kind it has.\n\n```python\nclass EmailNotice:\n    def render(self):\n        return \"Email ready\"\n\nclass TextNotice:\n    def render(self):\n        return \"Text ready\"\n\nfor notice in [EmailNotice(), TextNotice()]:\n    print(notice.render())\n```\n\nYou should see:\n\n```text\nEmail ready\nText ready\n```\n\n## Ask what an object can do\n\nDuck typing means the needed action matters more than the object’s exact class. render_all works with any object that has a suitable render() method. Keep the expected arguments and returned values consistent.\n\n```python\ndef render_all(notices):\n    return [notice.render() for notice in notices]\n\nclass ShortNotice:\n    def render(self):\n        return \"Ready\"\n\nassert render_all([ShortNotice()]) == [\"Ready\"]\n```\n\nThe checks finish without an error. An assert does not print anything when it passes.\n\n## Put small objects inside a larger object\n\nComposition means an object uses other objects as parts. A Basket has LineItems; it is not a kind of LineItem. Store the items on the basket, then let the basket ask each item for its price. This is often simpler than inheritance.\n\n```python\nclass LineItem:\n    def __init__(self, price):\n        self.price = price\n\nclass Basket:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\nbasket = Basket()\nbasket.add(LineItem(12))\nprint(basket.total())\n```\n\nYou should see:\n\n```text\n12\n```\n\n## Try it yourself\n\nWrite a second kind of notice and use it in the same loop. For the task, make each LineItem calculate price times quantity, then make Basket add all the item totals. An empty basket should total zero.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 26470,
     "video_end_sec": 26955,
@@ -2186,7 +1874,7 @@ begin
     "slug": "properties-and-object-design",
     "title": "OOP: Properties & Object Design",
     "summary": "Keep object data valid and prepare to build a full project.",
-    "doc_markdown": "# OOP: Properties & Object Design\n\nKeep object data valid and prepare to build a full project.\n\n## What you will learn\n\n- Use a property to check a value.\n- Recognize class and static methods.\n- Make objects useful with normal Python operations.\n\n## Check values when they change\n\nAn invariant is a rule that must stay true, such as “stock cannot be negative.” A property lets you read or set a value like a normal attribute while running code to check it. The setter checks before saving. Use a separate name like _quantity for stored data so the setter does not call itself forever. A leading underscore means “internal detail” by convention; it is not a lock.\n\n```python\nclass Stock:\n    def __init__(self, quantity):\n        self.quantity = quantity\n\n    @property\n    def quantity(self):\n        return self._quantity\n\n    @quantity.setter\n    def quantity(self, value):\n        if value < 0:\n            raise ValueError(\"Quantity cannot be negative\")\n        self._quantity = value\n\nstock = Stock(3)\nstock.quantity = 5\nprint(stock.quantity)\n```\n\nYou should see:\n\n```text\n5\n```\n\n## Choose the right kind of method\n\nAn ordinary method receives self, the object. A classmethod receives cls, the class; it is useful for making an object from another form of data. A staticmethod receives neither automatically; it is a helper grouped with the class. The Tag example cleans text, then creates an object from the cleaned text.\n\n```python\nclass Tag:\n    def __init__(self, text):\n        self.text = text\n\n    @staticmethod\n    def normalize(text):\n        return text.strip().lower()\n\n    @classmethod\n    def from_text(cls, text):\n        return cls(cls.normalize(text))\n\nprint(Tag.from_text(\"  PYTHON \").text)\n```\n\nYou should see:\n\n```text\npython\n```\n\n## Support familiar operations\n\nSpecial methods let an object work with ordinary Python tools. __len__ tells len(object) what to return. __str__ tells print(object) how to show it as readable text. Add only the special methods that make your object easier to use.\n\n```python\nclass ReadingList:\n    def __init__(self, titles):\n        self.titles = list(titles)\n\n    def __len__(self):\n        return len(self.titles)\n\n    def __str__(self):\n        return f\"ReadingList({len(self)} books)\"\n\nreading = ReadingList([\"Python Basics\"])\nprint(reading, len(reading))\n```\n\nYou should see:\n\n```text\nReadingList(1 books) 1\n```\n\n## Try it yourself\n\nCreate Stock(3), change its quantity to 5, then try a negative value and read the error. For the task, reject a negative starting or updated quantity. After this lesson and every earlier quiz and task are complete, your final project will unlock. Build it one small step at a time.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
+    "doc_markdown": "# OOP: Properties & Object Design\n\n## Start here\n\nKeep an object valid.\n\nA setter handles assignment to a property. An invariant is a rule the object must keep true. A leading underscore marks an internal detail by convention.\n\n### Build it in small steps\n\n1. A property controls reading or writing an attribute through methods.\n2. The setter receives a proposed quantity. Check it before storing it.\n3. Raise ValueError for a negative value. Store valid data under _quantity so the setter does not call itself.\n4. Test a valid change, zero, a negative start and a negative update.\n\n\nKeep object data valid and prepare to build a full project.\n\n## What you will learn\n\n- Use a property to check a value.\n- Recognize class and static methods.\n- Make objects useful with normal Python operations.\n\n## Check values when they change\n\nAn invariant is a rule that must stay true, such as “stock cannot be negative.” A property lets you read or set a value like a normal attribute while running code to check it. The setter checks before saving. Use a separate name like _quantity for stored data so the setter does not call itself forever. A leading underscore means “internal detail” by convention; it is not a lock.\n\n```python\nclass Stock:\n    def __init__(self, quantity):\n        self.quantity = quantity\n\n    @property\n    def quantity(self):\n        return self._quantity\n\n    @quantity.setter\n    def quantity(self, value):\n        if value < 0:\n            raise ValueError(\"Quantity cannot be negative\")\n        self._quantity = value\n\nstock = Stock(3)\nstock.quantity = 5\nprint(stock.quantity)\n```\n\nYou should see:\n\n```text\n5\n```\n\n## Choose the right kind of method\n\nAn ordinary method receives self, the object. A classmethod receives cls, the class; it is useful for making an object from another form of data. A staticmethod receives neither automatically; it is a helper grouped with the class. The Tag example cleans text, then creates an object from the cleaned text.\n\n```python\nclass Tag:\n    def __init__(self, text):\n        self.text = text\n\n    @staticmethod\n    def normalize(text):\n        return text.strip().lower()\n\n    @classmethod\n    def from_text(cls, text):\n        return cls(cls.normalize(text))\n\nprint(Tag.from_text(\"  PYTHON \").text)\n```\n\nYou should see:\n\n```text\npython\n```\n\n## Support familiar operations\n\nSpecial methods let an object work with ordinary Python tools. __len__ tells len(object) what to return. __str__ tells print(object) how to show it as readable text. Add only the special methods that make your object easier to use.\n\n```python\nclass ReadingList:\n    def __init__(self, titles):\n        self.titles = list(titles)\n\n    def __len__(self):\n        return len(self.titles)\n\n    def __str__(self):\n        return f\"ReadingList({len(self)} books)\"\n\nreading = ReadingList([\"Python Basics\"])\nprint(reading, len(reading))\n```\n\nYou should see:\n\n```text\nReadingList(1 books) 1\n```\n\n## Try it yourself\n\nCreate Stock(3), change its quantity to 5, then try a negative value and read the error. For the task, reject a negative starting or updated quantity. After this lesson and every earlier quiz and task are complete, your final project will unlock. Build it one small step at a time.\n\n## Before the coding task\n\nRead the task below carefully. The tests are small checks of your answer. Use the function and class names shown in the starter code. Return the requested answer; do not add input() prompts. It is fine to make mistakes, read the message, and try again.\n",
     "video_url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
     "video_start_sec": 27214,
     "video_end_sec": 27571,

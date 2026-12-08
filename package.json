@@ -10,21 +10,23 @@
     "seed:lessons": "node --experimental-strip-types scripts/seed-lessons.ts",
     "test:seeder": "python3 scripts/test-seeder.py",
     "test:curriculum": "python3 scripts/test-curriculum.py",
-    "test:gemini": "node --experimental-strip-types scripts/test-gemini.mjs",
+    "test:gemini": "node --experimental-strip-types scripts/test-gemini.mjs && node --experimental-strip-types scripts/test-gemini-route.mjs",
     "test:sql": "node scripts/test-seed-sql.mjs",
     "test:hint-limit": "node scripts/test-hint-limit.mjs",
     "test:background": "node --experimental-strip-types scripts/test-background-work.mjs",
     "test:tutor-code": "node scripts/test-tutor-code.mjs",
     "test:buddy": "node scripts/test-buddy.mjs",
     "test:projects": "node scripts/test-project-review.mjs && node scripts/test-project-reviews-sql.mjs",
-    "test:pending-reviews": "node scripts/test-pending-reviews.mjs"
+    "test:pending-reviews": "node scripts/test-pending-reviews.mjs",
+    "test:learning": "python3 scripts/test-learning-content.py && python3 scripts/test-beginner-runtime.py && node scripts/test-learning-ui.mjs"
   },
   "dependencies": {
+    "@remotion/fonts": "^4.0.549",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.0",
     "next": "^15.5.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1"
   },
@@ -32,10 +34,10 @@
     "@electric-sql/pglite": "^0.6.2",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.10.0",
-    "@types/react": "^19.1.0",
-    "@types/react-dom": "^19.1.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": "22.x"

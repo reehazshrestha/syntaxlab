@@ -77,7 +77,9 @@ export async function findRosterMatch(
   const roll = normalizeRoll(rollNumber);
 
   if (nameMatches.length === 1) {
-    return { status: "matched", row: nameMatches[0] };
+    const row = nameMatches[0];
+    if (roll && row.roll_number && normalizeRoll(row.roll_number) !== roll) return { status: "none" };
+    return { status: "matched", row };
   }
 
   if (nameMatches.length > 1 && roll) {

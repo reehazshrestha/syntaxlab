@@ -3,10 +3,13 @@
 import Link from "@/components/navigation-link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { useFeedback } from "@/lib/feedback";
 import { createClient, supabaseConfigured } from "@/lib/supabase/client";
 
 function LoginForm() {
   const router = useRouter();
+  const feedback = useFeedback();
+  const [redirecting, setRedirecting] = useState(false);
   const params = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,6 +26,8 @@ function LoginForm() {
         setError("Email or password is incorrect.");
         return;
       }
+      setRedirecting(true);
+      feedback.success("Login successful", "Redirecting to your lessons…");
       const next = params.get("next");
       router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
       router.refresh();
@@ -75,8 +80,8 @@ function LoginForm() {
         </p>
       )}
 
-      <button type="submit" disabled={pending} className="btn btn-lime mt-6 w-full">
-        {pending ? "Checking…" : "Enter the lab"}
+      <button type="submit" disabled={pending || redirecting} className="btn btn-lime mt-6 w-full">
+        {redirecting ? "Login successful · Redirecting…" : pending ? "Checking…" : "Enter the lab"}
       </button>
 
       <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-muted">

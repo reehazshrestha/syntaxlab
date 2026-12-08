@@ -31,7 +31,8 @@ try {
   const user='11111111-1111-4111-8111-111111111111';
   await db.query('insert into public.lesson_progress values ($1,$2,$3,true)',[user,original[0].id,'my saved code']);
   // Execute the generated file with actual PostgreSQL parsing and JSON decoding.
-  const migration=await read('supabase/migrations/0010_python_through_oop.sql');
+  await db.exec(await read('supabase/migrations/0010_python_through_oop.sql'));
+  const migration=await read('supabase/migrations/0019_learning_experience.sql');
   await db.exec(migration);
   const expected=JSON.parse(await read('scripts/curriculum.json'));
   async function verify(content) {
@@ -58,5 +59,5 @@ try {
   await generate(input,output);
   await db.exec(await readFile(output,'utf8'));
   assert.deepEqual(await verify(fixture),ids);
-  console.log('PostgreSQL execution passed: 0009→0010, all 18 lessons/quizzes match, IDs/progress preserved, repeat execution, and adversarial quoting.');
+  console.log('PostgreSQL execution passed: 0009→0010→0019, all 18 lessons/quizzes match, IDs/progress preserved, repeat execution, and adversarial quoting.');
 } finally { await db.close(); await rm(temp,{recursive:true,force:true}); }

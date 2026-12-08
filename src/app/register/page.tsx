@@ -3,6 +3,7 @@
 import Link from "@/components/navigation-link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useFeedback } from "@/lib/feedback";
 import { createClient } from "@/lib/supabase/client";
 
 const FIELDS = [
@@ -17,6 +18,8 @@ type FieldName = (typeof FIELDS)[number]["name"];
 
 export default function RegisterPage() {
   const router = useRouter();
+  const feedback = useFeedback();
+  const [redirecting, setRedirecting] = useState(false);
   const [form, setForm] = useState<Record<FieldName, string>>({
     fullName: "",
     rollNumber: "",
@@ -50,9 +53,12 @@ export default function RegisterPage() {
         password: form.password,
       });
       if (authError) {
-        setError("Account created. Sign in with your email and password.");
+        feedback.success("Account created", "Sign in with your email and password.");
+        router.push("/login");
         return;
       }
+      setRedirecting(true);
+      feedback.success("Account created", "Redirecting to your lessons…");
       router.push("/");
       router.refresh();
     } catch {
@@ -139,7 +145,7 @@ export default function RegisterPage() {
                 >
                   {needsRoll
                     ? "Required now: two roster entries share your name."
-                    : "Only needed if another student has your exact name."}
+                    : "Your roll number will be saved with your roster entry."}
                 </p>
               )}
             </div>
@@ -151,8 +157,8 @@ export default function RegisterPage() {
             </p>
           )}
 
-          <button type="submit" disabled={pending} className="btn btn-lime mt-6 w-full">
-            {pending ? "Checking roster…" : "Claim seat & enter"}
+          <button type="submit" disabled={pending || redirecting} className="btn btn-lime mt-6 w-full">
+            {redirecting ? "Account created · Redirecting…" : pending ? "Checking roster…" : "Claim seat & enter"}
           </button>
 
           <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-muted">

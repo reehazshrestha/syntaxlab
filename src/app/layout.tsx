@@ -1,3 +1,4 @@
+import { RouteScrollReset } from "@/components/route-scroll-reset";
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <FeedbackProvider>
+        <RouteScrollReset />
         <AmbientGlass />
         <NetworkStatus />
         <div className="scroll-progress" aria-hidden="true" />

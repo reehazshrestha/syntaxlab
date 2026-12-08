@@ -15,10 +15,16 @@ with tempfile.TemporaryDirectory() as tmp:
     for lesson in lessons:
         challenge = lesson['challenge']
         namespace = {}
-        exec(solutions[challenge['function_name']], namespace)
-        exec(challenge['test_code'], namespace)
-        for args_case in challenge['tests']:
-            assert namespace[challenge['function_name']](*args_case['args']) == args_case['expected']
+        if challenge['function_name']:
+            exec(solutions[challenge['function_name']], namespace)
+            exec(challenge['test_code'], namespace)
+            for args_case in challenge['tests']:
+                assert namespace[challenge['function_name']](*args_case['args']) == args_case['expected']
+        else:
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output): exec(solutions[lesson['slug']], namespace)
+            assert output.getvalue() == challenge['tests'][0]['expected']
+            assert 'def ' not in solutions[lesson['slug']]
         for code in re.findall(r'```python(?:-run)?\s*\n(.*?)```',lesson['doc_markdown'],re.S):
             with contextlib.redirect_stdout(io.StringIO()): exec(code, {'__name__': '__main__'})
         assert all(0 <= c['start_sec'] < c['end_sec'] for c in lesson['video_segments'])

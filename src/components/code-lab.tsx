@@ -58,8 +58,8 @@ export function CodeLab({
   const allPassed = Boolean(result && result.ok && result.tests.length > 0 && passedCount === result.tests.length);
   const outputLabel = runOutput
     ? runOutput.stderr
-      ? "stderr"
-      : "stdout"
+      ? "Python needs a change"
+      : "Your output"
     : result
       ? result.error
         ? "run failed"
@@ -227,7 +227,7 @@ export function CodeLab({
           <span className="flex items-center gap-2.5">
             <img src="/icons/python.svg" alt="" width={16} height={16} className="size-4" />
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink">
-              {challenge.function_name}()
+              {challenge.function_name ? `${challenge.function_name}()` : "Your program"}
             </span>
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:inline">
               coding task
@@ -243,12 +243,13 @@ export function CodeLab({
 
         <div className="border-b border-line px-5 py-5 sm:px-6">
           <p className="text-[0.95rem] leading-relaxed text-ink/85">{challenge.prompt}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <p className="mt-3 text-sm leading-6 text-muted">1. Complete the starter code. 2. Run code and read the output. 3. Submit solution to check and save your answer.</p>
+          <div className="mt-4 grid gap-3">
             {challenge.examples.map((example, i) => (
-              <span key={i} className="challenge-example chip chip-quiet normal-case tracking-normal">
-                {challenge.function_name}({example.args.map((a) => JSON.stringify(a)).join(", ")}) →{" "}
-                <span className="text-lime">{JSON.stringify(example.expected)}</span>
-              </span>
+              <div key={i} className="min-w-0 rounded-xl border border-line bg-ink/[0.03] p-4">
+                <p className="mb-2 text-xs text-muted">{challenge.function_name ? `${challenge.function_name}(${example.args.map(a => JSON.stringify(a)).join(", ")}) returns` : "Your output should look like this"}</p>
+                <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-sm text-lime">{typeof example.expected === "string" ? example.expected : JSON.stringify(example.expected)}</pre>
+              </div>
             ))}
           </div>
         </div>
@@ -301,7 +302,7 @@ export function CodeLab({
                   }`}
                   aria-hidden="true"
                 />
-                {status === "loading" ? "booting runtime" : status === "error" ? "runtime lost" : "pyodide ready"}
+                {status === "loading" ? "Preparing Python" : status === "error" ? "Python unavailable" : "Python ready"}
               </span>
             </div>
 
@@ -325,8 +326,7 @@ export function CodeLab({
 
               {!result && !runOutput && !alert && status !== "error" && (
                 <p className="leading-relaxed text-muted">
-                  Write your solution, then run the tests. Code executes locally in a Web Worker with a
-                  5-second guard.
+                  Click Run code to see what your program does. When you are ready, Submit solution checks your answer and saves your progress.
                 </p>
               )}
 
@@ -354,10 +354,14 @@ export function CodeLab({
                     {test.passed ? "✓ pass" : "✕ fail"} · case {i + 1}
                   </span>
                   {!test.passed && (
-                    <div className="mt-1 whitespace-pre-wrap leading-relaxed text-muted">
-                      {test.error
-                        ? test.error.trim().split("\n").slice(-1)[0]
-                        : `expected ${JSON.stringify(test.expected)} · got ${JSON.stringify(test.got)}`}
+                    <div className="mt-2 space-y-2 leading-relaxed text-muted">
+                      {test.error ? <p className="whitespace-pre-wrap">{test.error.trim().split("\n").slice(-1)[0]}</p> : <>
+                        <p>Expected {challenge.function_name ? "value" : "output"}:</p>
+                        <pre className="whitespace-pre-wrap text-ink">{typeof test.expected === "string" ? test.expected : JSON.stringify(test.expected)}</pre>
+                        <p>Your {challenge.function_name ? "value" : "output"}:</p>
+                        <pre className="whitespace-pre-wrap text-ink">{test.got === "" ? "(No output yet)" : typeof test.got === "string" ? test.got : JSON.stringify(test.got)}</pre>
+                        {!challenge.function_name && <p>Check the spelling, capital letters, spaces and line breaks in your print instructions.</p>}
+                      </>}
                     </div>
                   )}
                 </div>
@@ -376,7 +380,7 @@ export function CodeLab({
                   onClick={() => void runCode()}
                   disabled={busy}
                 >
-                  {running ? "Running…" : status === "loading" ? "Booting Python…" : "Run code"}
+                  {running ? "Running…" : status === "loading" ? "Preparing Python…" : "Run code"}
                 </button>
                 <button
                   type="button"
@@ -398,7 +402,7 @@ export function CodeLab({
                   }}
                   className="mt-2 w-full font-mono text-[10px] uppercase tracking-[0.12em] text-rust transition-colors hover:text-ink"
                 >
-                  Retry runtime
+                  Reload Python
                 </button>
               )}
             </div>

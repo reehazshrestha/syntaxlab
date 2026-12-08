@@ -72,12 +72,14 @@ export function PlatformBuddy({ userId, firstLessonSlug }: { userId: string; use
   if (busy || step === null) return;
   if (replay !== null) { setReplay(replay === BUDDY_TOUR.length-1 ? null : replay + 1); return; }
   setBusy(true); setError("");
+  // Show the next explanation immediately while its checkpoint saves.
+  setStep(step + 1);
   try {
    const response = await fetch("/api/buddy", { method: "POST", signal: AbortSignal.timeout(15000), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ step }) });
    const data = await response.json();
    if (!response.ok) throw new Error(data.error);
    setStep(data.step);
-  } catch (e) { setError(e instanceof Error ? e.message : "Could not save. Please retry."); }
+  } catch (e) { setStep(step); setError(e instanceof Error ? e.message : "Could not save. Please retry."); }
   finally { setBusy(false); }
  }
  return <>

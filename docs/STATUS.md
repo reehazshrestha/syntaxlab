@@ -4,10 +4,19 @@ Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
 
 ## Active work
 
+- 2026-12-08-reset-ship · in progress · Codex (sole agent) · Reset learning activity while preserving accounts/roster; publish current beginner and Gemini changes to GitHub/Vercel. See docs/work/2026-12-08-reset-ship.md.
+
+- 2026-12-08-gemini-latency · code/regressions/build pass; redeploy/live retry pending · Codex (sole agent) · Reproduce 33 s hint timeout; reduce model reasoning/wait budget and improve recovery. See docs/work/2026-12-08-gemini-latency.md.
+
+- 2026-12-08-learning-redesign · code/tests/build complete; 0019 + deployment/visual pass pending · Codex (sole agent) · W3Schools reference review, smaller original teaching units, editable examples, focused quizzes and scaffolded labs. See docs/work/2026-12-08-learning-redesign.md.
+
+- 2026-12-08-beginner-fixes · code/checks complete; 0018 + deployment/live UI pending · Codex · Scroll reset, durable roll numbers, auth feedback, faster guide, beginner curriculum. Plan and verification: docs/work/2026-12-08-beginner-fixes.md.
+
 
 | Task ID | Objective | Status | Owner | Files |
 | --- | --- | --- | --- | --- |
-| 2026-12-08-guest-only-auth | Redirect signed-in users away from login/register | code/tests/build pass · deploying | Codex | docs/work/2026-12-08-guest-only-auth.md |
+| 2026-12-08-brag-video | 24 s launch video from real live-site captures, with music, SFX and typography | delivered · 737 frames, poster baked, audio checked | opencode | brag-output/, docs/work/2026-12-08-brag-video.md |
+| 2026-12-08-guest-only-auth | Redirect signed-in users away from login/register | deployed · middleware regressions, build, GitHub CI and guest-route checks pass | Codex | docs/work/2026-12-08-guest-only-auth.md |
 | 2026-12-08-database-reset | Reset requested data and provide admin bootstrap SQL | full-reset SQL tested · live SQL Editor execution pending | Codex | docs/work/2026-12-08-database-reset.md |
 | 2026-12-08-pending-deploy | Ten-minute pending review lock, GitHub connection and Vercel publication | published · GitHub CI/live checks pass; 0017 + final scheduler user-confirmed | Codex | docs/work/2026-12-08-pending-deploy.md |
 | 2026-12-08-project-review-tour | Pointing buddy tour, project review/admin entries and leaderboard | code/tests + live Web2API pass · 0015–0016 and browser verification pending | Codex | docs/work/2026-12-08-project-review-tour.md |
@@ -47,6 +56,8 @@ Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
 - None for setup. Registration now needs one live retry; signed-in screens still need a visual pass after the first account exists.
 
 ## Recent changes
+
+- 2026-12-08 · opencode · Built a 24.6 s launch video from real dark-theme captures of the live landing page and public profile, with local brand fonts, a CC BY music bed, SFX on the beat grid and a Remotion source project. No fake metrics or staged lesson output; the profile name is cropped out. `brag-output/brag.mp4`, `brag.jpg`, `brag-plan.md` and `share-copy.txt` delivered; 737 frames and audio verified. See docs/work/2026-12-08-brag-video.md.
 
 - 2026-12-08 · Codex · Added durable ten-minute Pending project reviews with server/UI editing/resubmission locks, countdown, leased retry worker and clear timeout recovery. Pending SQL/state/security suites, project/tour regressions, React rendering, TypeScript and build pass. Uploaded source/docs/branded README/logo/favicon to reehazshrestha/syntaxlab; GitHub CI passed. Connected Vercel main and verified https://syntaxlab-code.vercel.app (home/icon 200, worker 401/202). User confirmed 0017 and the corrected scheduler for the final chosen domain. See docs/work/2026-12-08-pending-deploy.md.
 

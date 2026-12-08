@@ -17,6 +17,13 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: node scripts/test-auth-routes.mjs
+      - run: npm run test:learning
+      - run: npm run test:gemini
+      - run: npm run test:curriculum
+      - run: npm run test:seeder
+      - run: npm run test:sql
+      - run: node scripts/test-progress-reset.mjs
+      - run: npm run test:hint-limit
       - run: npm run test:projects
       - run: npm run test:pending-reviews
       - run: npm run test:buddy

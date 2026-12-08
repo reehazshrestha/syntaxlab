@@ -25,6 +25,7 @@ export function BuddySpotlight({ index, firstLessonSlug, busy, loading, error, o
  useEffect(() => { if (!busy) next.current?.focus({ preventScroll: true }); }, [index,busy,loading,!!box]);
  useEffect(() => {
   if (loading) return;
+  router.prefetch(route);
   setBox(null);setMissing(false);
   if (pathname !== route) { router.push(route,{scroll:false}); return; }
   let cancelled=false; let frame=0; let scrolledTarget: HTMLElement | undefined; let sectionSent=false;
@@ -50,9 +51,9 @@ export function BuddySpotlight({ index, firstLessonSlug, busy, loading, error, o
    setPosition(old=>{const p={left:Math.max(12,Math.min(left,window.innerWidth-cardWidth-12)),top:cardTop};return old.left===p.left&&old.top===p.top?old:p;});
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  const observer=new MutationObserver(schedule);observer.observe(document.querySelector("main") ?? document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","class","open"]});
+  const observer=new MutationObserver(schedule);observer.observe(document.querySelector("main") ?? document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","open"]});
   const resize=new ResizeObserver(schedule);if(bubble.current)resize.observe(bubble.current);
-  const timeout=window.setTimeout(()=>{if(!find(step.target) && !(step.fallback && find(step.fallback)))setMissing(true);},8000);
+  const timeout=window.setTimeout(()=>{if(!find(step.target) && !(step.fallback && find(step.fallback)))setMissing(true);},1500);
   window.addEventListener("resize",schedule);window.addEventListener("scroll",schedule,{passive:true});
   schedule();
   return()=>{cancelled=true;cancelAnimationFrame(frame);clearTimeout(timeout);observer.disconnect();resize.disconnect();window.removeEventListener("resize",schedule);window.removeEventListener("scroll",schedule);};

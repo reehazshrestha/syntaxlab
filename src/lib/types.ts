@@ -27,6 +27,7 @@ export type ChallengeTest = {
 
 export type Challenge = {
   prompt: string;
+  /** Empty for a plain program: tests compare exact stdout, including newlines. */
   function_name: string;
   starter_code: string;
   examples: ChallengeTest[];

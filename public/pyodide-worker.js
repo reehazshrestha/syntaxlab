@@ -69,7 +69,11 @@ fn = scope.get(fn_name) if fn_name else None
 
 for test in tests:
     entry = {"passed": False, "got": None, "expected": test.get("expected"), "error": None}
-    if fn is None:
+    if not fn_name:
+        got = buf.getvalue()
+        entry["got"] = got
+        entry["passed"] = result["ok"] and got == test.get("expected")
+    elif fn is None:
         entry["error"] = "function %s was not defined" % fn_name
     elif not callable(fn):
         entry["error"] = "%s is not callable" % fn_name

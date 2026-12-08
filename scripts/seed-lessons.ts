@@ -25,10 +25,16 @@ export function validate(value: unknown): asserts value is Lesson[] {
     check(l.video_url === base.video_url && l.video_start_sec === base.video_start_sec && l.video_end_sec === base.video_end_sec, `${l.slug}: incorrect video slice`);
     check(JSON.stringify(l.video_segments) === JSON.stringify(base.video_segments), `${l.slug}: use verified video segments unchanged`);
     const c = l.challenge;
-    check(c && [c.prompt,c.starter_code,c.test_code,c.function_name].every(text), `${l.slug}: missing challenge`);
+    check(c && [c.prompt,c.starter_code].every(text) && typeof c.function_name === "string" && typeof c.test_code === "string", `${l.slug}: missing challenge`);
+    if (index >= 9) {
     check(/^[a-z_][a-z0-9_]*$/.test(c.function_name) && c.starter_code.includes(`def ${c.function_name}(`), `${l.slug}: function signature required`);
     check(!/\binput\s*\(/.test(c.starter_code + c.test_code), `${l.slug}: input() is forbidden`);
     check(/^\s*assert\s+/m.test(c.test_code) && c.test_code.includes(`${c.function_name}(`), `${l.slug}: assert tests required`);
+    } else {
+      check(c.function_name === "" && c.test_code === "", `${l.slug}: beginner tasks must check output`);
+      check(c.tests.every(t => t.args.length === 0 && typeof t.expected === "string"), `${l.slug}: output tests required`);
+    }
+    check(!/\binput\s*\(/.test(c.starter_code), `${l.slug}: input() is forbidden`);
     for (const tests of [c.examples,c.tests]) {
       check(Array.isArray(tests) && tests.length > 0, `${l.slug}: examples/tests required`);
       tests.forEach(t => check(t && Array.isArray(t.args) && Object.hasOwn(t, 'expected'), `${l.slug}: invalid test`));
@@ -107,7 +113,7 @@ if (args.includes('--help')) {
       method: 'POST', signal: AbortSignal.timeout(120_000),
       headers: { 'Content-Type': 'application/json', ...(process.env.GEMINI_WEB2API_KEY ? { Authorization: `Bearer ${process.env.GEMINI_WEB2API_KEY}` } : {}) },
       body: JSON.stringify({ model: process.env.GEMINI_MODEL ?? 'gemini-2.5-flash', temperature: 0.2,
-        messages: [{ role: 'system', content: 'Return only a JSON array of exactly 18 complete Python lessons from beginner through OOP using the provided schema and order. Keep slug, video_url, video_start_sec, video_end_sec and video_segments EXACTLY unchanged: these are verified chapter boundaries. Write original comprehensive notes in very simple English for someone who has never coded. Define every new coding term before using it. Include expected output and explain each small example. Write five quizzes with answer indexes and explanations per lesson, and pure Python function or class challenges with function wrappers with assert unit tests in test_code. Never use input(), filesystem or networking in challenge code. Only import json when needed. Class-based challenges must have a pure function wrapper matching function_name. Match the provided JSON structure exactly.' }, { role: 'user', content: JSON.stringify(canonical) }] }),
+        messages: [{ role: 'system', content: 'Return only a JSON array of exactly 18 complete Python lessons from beginner through OOP using the provided schema and order. Keep slug, video_url, video_start_sec, video_end_sec and video_segments EXACTLY unchanged: these are verified chapter boundaries. Write original comprehensive notes in very simple English for someone who has never coded. Define every new coding term before using it. Include expected output and explain each small example. Write five quizzes with answer indexes and explanations per lesson, and plain-program output challenges for the first nine lessons (empty function_name and test_code, expected stdout strings), followed by function or class challenges with assert unit tests in test_code. Never use input(), filesystem or networking in challenge code. Only import json when needed. Class-based challenges must have a pure function wrapper matching function_name. Match the provided JSON structure exactly.' }, { role: 'user', content: JSON.stringify(canonical) }] }),
     });
     check(response.ok, `Generation failed: HTTP ${response.status}`);
     const body = await response.json();
