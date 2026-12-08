@@ -9,3 +9,13 @@ Initial: GitHub and Vercel credentials validated without exposing tokens. Target
 Prepared and tested supabase/admin/reset-progress.sql: preserves accounts/sessions/identity, profile roles, roster claims/rolls and lesson IDs; clears all learning/project/guide/hint activity and resets XP/streak; installs the current 0019 curriculum atomically. Actual PostgreSQL fixture checks pass, including rollback, repeat execution, RLS/Vault/cron retention and rejection of late project-worker results. Requested owner execution via SQL Editor because the configured Data API credential has no SQL-management endpoint. Live read baseline: two profiles, both with progress-derived XP/streak.
 
 Publication: remote main inspected at e4f07659f319b4f5563cea98a3e13a6df43a6673 (guest auth fix), recursive tree verified not truncated. Source changes compared by Git blob hashes; remote-only files will be preserved. Added learning/Gemini/content/SQL/reset/hint checks to CI.
+
+## Publication verified
+
+Source commit be737de96128404d524d2fc29a43516183671d75 is on main. All 48 published changed-file blob hashes match the reviewed local files; source scanned against actual deployment/GitHub/server credentials. Environment/session/build files and generated video output excluded; remote files retained; branch update used force=false.
+
+GitHub Actions run 48092438722 completed successfully, including newly added learning, Gemini transport/route, curriculum, seeder, SQL, reset and hint-limit tests plus existing auth/project/pending/tour/render checks and production build. Vercel deployment dpl_9WDYnN8QAaEZNf8muUaHAksx9Eps is READY for the exact source commit, target production, with syntaxlab-code.vercel.app assigned. Live home/login/Python worker return 200; worker contains the plain-program output grader; unauthenticated Gemini POST returns 401.
+
+Live database read verification: 18 published Python lesson slugs/titles/order/challenge contracts match the shipped curriculum. Two profiles remain and both still have XP/streak progress; lesson progress exists. No reset has occurred. Owner must run the prepared transactional reset-progress.sql (opened in the task sidebar; async instruction sent). No database-management credentials or SQL execution endpoint are configured.
+
+Local learning, Gemini and actual PostgreSQL reset suites passed again before publishing. No signed-in visual check or live Gemini-key timing claim is made. Publication complete; reset remains pending external SQL Editor execution. Actual attribution: Codex only.

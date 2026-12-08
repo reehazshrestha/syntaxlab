@@ -4,13 +4,13 @@ Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
 
 ## Active work
 
-- 2026-12-08-reset-ship · in progress · Codex (sole agent) · Reset learning activity while preserving accounts/roster; publish current beginner and Gemini changes to GitHub/Vercel. See docs/work/2026-12-08-reset-ship.md.
+- 2026-12-08-reset-ship · GitHub CI passed; Vercel production verified; owner SQL progress reset pending · Codex (sole agent) · Reset learning activity while preserving accounts/roster; publish current beginner and Gemini changes to GitHub/Vercel. See docs/work/2026-12-08-reset-ship.md.
 
-- 2026-12-08-gemini-latency · code/regressions/build pass; redeploy/live retry pending · Codex (sole agent) · Reproduce 33 s hint timeout; reduce model reasoning/wait budget and improve recovery. See docs/work/2026-12-08-gemini-latency.md.
+- 2026-12-08-gemini-latency · published to GitHub/Vercel; regressions/CI/build pass; live-key retry pending · Codex (sole agent) · Reproduce 33 s hint timeout; reduce model reasoning/wait budget and improve recovery. See docs/work/2026-12-08-gemini-latency.md.
 
-- 2026-12-08-learning-redesign · code/tests/build complete; 0019 + deployment/visual pass pending · Codex (sole agent) · W3Schools reference review, smaller original teaching units, editable examples, focused quizzes and scaffolded labs. See docs/work/2026-12-08-learning-redesign.md.
+- 2026-12-08-learning-redesign · published; live curriculum contracts verified; CI/build pass; visual pass pending · Codex (sole agent) · W3Schools reference review, smaller original teaching units, editable examples, focused quizzes and scaffolded labs. See docs/work/2026-12-08-learning-redesign.md.
 
-- 2026-12-08-beginner-fixes · code/checks complete; 0018 + deployment/live UI pending · Codex · Scroll reset, durable roll numbers, auth feedback, faster guide, beginner curriculum. Plan and verification: docs/work/2026-12-08-beginner-fixes.md.
+- 2026-12-08-beginner-fixes · published to GitHub/Vercel; checks/CI pass; live visual pass pending · Codex · Scroll reset, durable roll numbers, auth feedback, faster guide, beginner curriculum. Plan and verification: docs/work/2026-12-08-beginner-fixes.md.
 
 
 | Task ID | Objective | Status | Owner | Files |
