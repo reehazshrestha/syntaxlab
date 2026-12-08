@@ -19,3 +19,9 @@ GitHub Actions run 48092438722 completed successfully, including newly added lea
 Live database read verification: 18 published Python lesson slugs/titles/order/challenge contracts match the shipped curriculum. Two profiles remain and both still have XP/streak progress; lesson progress exists. No reset has occurred. Owner must run the prepared transactional reset-progress.sql (opened in the task sidebar; async instruction sent). No database-management credentials or SQL execution endpoint are configured.
 
 Local learning, Gemini and actual PostgreSQL reset suites passed again before publishing. No signed-in visual check or live Gemini-key timing claim is made. Publication complete; reset remains pending external SQL Editor execution. Actual attribution: Codex only.
+
+## Reset completed
+
+Owner replied “Done — SQL ran successfully.” Subsequent live Data API checks confirm both profiles remain, all XP/streak values are zero, lesson_progress/badges/gemini_hint_requests/capstone_assignments/project_submissions are empty, and all 18 curriculum lesson contracts match the release. The service-role Data API lacks SELECT on buddy_tours (42501), so that table's reset is supported by the owner-confirmed successful transaction and PostgreSQL regression rather than an independent live row read. No extra grants or account changes were introduced.
+
+Release-record commit 400d4ea048da576bf08c806a5b221c35c80b89f3 also passed GitHub CI (run 48093036069), and Vercel production deployment dpl_Gy6s7GopAdaUGY5PCLNDedyvpoGn is READY for that commit. Publishing this final reset receipt changes documentation only. All requested work is complete, subject to the previously stated signed-in visual/live-key checks outside this release request.

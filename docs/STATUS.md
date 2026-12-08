@@ -4,7 +4,7 @@ Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
 
 ## Active work
 
-- 2026-12-08-reset-ship · GitHub CI passed; Vercel production verified; owner SQL progress reset pending · Codex (sole agent) · Reset learning activity while preserving accounts/roster; publish current beginner and Gemini changes to GitHub/Vercel. See docs/work/2026-12-08-reset-ship.md.
+- 2026-12-08-reset-ship · complete · owner reset confirmed; live XP/activity checks pass; GitHub CI and Vercel production verified · Codex (sole agent) · Reset learning activity while preserving accounts/roster; publish current beginner and Gemini changes to GitHub/Vercel. See docs/work/2026-12-08-reset-ship.md.
 
 - 2026-12-08-gemini-latency · published to GitHub/Vercel; regressions/CI/build pass; live-key retry pending · Codex (sole agent) · Reproduce 33 s hint timeout; reduce model reasoning/wait budget and improve recovery. See docs/work/2026-12-08-gemini-latency.md.
 
