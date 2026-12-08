@@ -7,7 +7,7 @@ Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
 
 | Task ID | Objective | Status | Owner | Files |
 | --- | --- | --- | --- | --- |
-| 2026-12-08-pending-deploy | Ten-minute pending review lock, GitHub connection and Vercel publication | code/tests/build pass · repository upload/deployment in progress; 0017/scheduler pending | Codex | docs/work/2026-12-08-pending-deploy.md |
+| 2026-12-08-pending-deploy | Ten-minute pending review lock, GitHub connection and Vercel publication | published · GitHub CI/live checks pass; 0017 + final scheduler user-confirmed | Codex | docs/work/2026-12-08-pending-deploy.md |
 | 2026-12-08-project-review-tour | Pointing buddy tour, project review/admin entries and leaderboard | code/tests + live Web2API pass · 0015–0016 and browser verification pending | Codex | docs/work/2026-12-08-project-review-tour.md |
 | 2026-12-08-completion-preview | Reehaz course completion for final-project preview and video NaN fix | video fix/checks pass · preview SQL ready; live write blocked by DB grants | Codex | docs/work/2026-12-08-completion-preview.md |
 | 2026-12-08-buddy | Context-aware buddy and required first-login beginner tour | code/build + SQL tests pass · 0014/live visual check pending | Codex | docs/work/2026-12-08-buddy.md |
@@ -45,6 +45,8 @@ Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
 - None for setup. Registration now needs one live retry; signed-in screens still need a visual pass after the first account exists.
 
 ## Recent changes
+
+- 2026-12-08 · Codex · Added durable ten-minute Pending project reviews with server/UI editing/resubmission locks, countdown, leased retry worker and clear timeout recovery. Pending SQL/state/security suites, project/tour regressions, React rendering, TypeScript and build pass. Uploaded source/docs/branded README/logo/favicon to reehazshrestha/syntaxlab; GitHub CI passed. Connected Vercel main and verified https://syntaxlab-code.vercel.app (home/icon 200, worker 401/202). User confirmed 0017 and the corrected scheduler for the final chosen domain. See docs/work/2026-12-08-pending-deploy.md.
 
 - 2026-12-08 · Codex · Replaced buddy slides with twelve-step actual-section spotlight/pointer tour; stacked final-project brief above editable/resubmittable code; added versioned private submissions, simple-English formatted Web2API reviews, admin Project entries and signed-in project leaderboard. SQL state/RLS/privilege suites, parser/transport failures, React rendering, TypeScript and build pass. Live synthetic Web2API samples correctly rejected incomplete work and approved the full reference. Apply 0015–0016 (0014 prerequisite); browser verification blocked by Chrome EPERM/unavailable CUA host. See docs/work/2026-12-08-project-review-tour.md.
 
