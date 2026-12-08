@@ -38,6 +38,13 @@ export async function middleware(request: NextRequest) {
 
   if (authError && (!authError.status || authError.status >= 500)) return unavailable();
 
+  if (user && ["/login", "/register"].includes(request.nextUrl.pathname)) {
+    const redirect = NextResponse.redirect(new URL("/", request.url));
+    // A refreshed session must survive the redirect too.
+    for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
+    return redirect;
+  }
+
   if (adminApi || request.nextUrl.pathname === "/admin" || request.nextUrl.pathname.startsWith("/admin/")) {
     const { data: profile, error: profileError } = user ? await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle() : { data: null, error: null };
     if (profileError) return unavailable();

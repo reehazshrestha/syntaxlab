@@ -1,0 +1,11 @@
+# Database reset and admin bootstrap
+
+Owner: Codex; no delegation.
+
+Read status and inspected current schema/FKs. User requested database reset plus SQL for admin access. Asked whether to reset learning activity only, remove accounts/activity while preserving roster/content, or erase everything; awaiting scope before destructive work. No database changes executed. Verified profiles.role uses the user_role enum and username has a case-insensitive unique index; an exact @reehaz role update is suitable for SQL Editor. Database-management access remains unavailable in this environment, so actual reset requires owner execution of the scoped script.
+
+User clarified: reset everything for a fresh start. Plan: explicit destructive owner-run SQL deleting all Auth users and application data while retaining schema/RLS/functions, Vault/cron/deployment configuration. Restore the shipped 18-lesson curriculum after clearing old content, then reserve one fresh owner roster seat so registration and admin bootstrap remain possible. Test the complete reset/reseed and rollback against PostgreSQL fixtures. No live SQL-management connection is available.
+
+Prepared supabase/admin/full-reset.sql as a standalone opt-in transaction: locks the relevant tables, deletes Auth users (normal cascades remove identities/sessions/profiles), truncates all application data with identity reset, restores canonical curriculum from 0010, creates one owner seat (Reehaz Shrestha / OWNER), and verifies 18 lessons/quizzes before commit. Keeps deployed schema/RLS/RPCs, Vault secrets and scheduler. Admin promotion is a separate SQL Editor query after fresh registration as @reehaz.
+
+`node scripts/test-full-reset.mjs` passes actual PGlite execution: Auth/account/activity cleanup, full 18-lesson seed, owner seat, RLS and Vault/cron retention, stale review rejection, repeat reset, and injected reseed-error rollback preserving prior accounts/work. No app-code change or production build is needed. No live reset was attempted: no SQL-management connection exists, and using multiple REST deletions would not provide the atomic all-data reset requested. Owner SQL Editor execution remains necessary. The reset helper and test are local; no automatic migration or deployment executes this destructive operation.

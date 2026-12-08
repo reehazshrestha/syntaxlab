@@ -7,6 +7,8 @@ Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
 
 | Task ID | Objective | Status | Owner | Files |
 | --- | --- | --- | --- | --- |
+| 2026-12-08-guest-only-auth | Redirect signed-in users away from login/register | code/tests/build pass · deploying | Codex | docs/work/2026-12-08-guest-only-auth.md |
+| 2026-12-08-database-reset | Reset requested data and provide admin bootstrap SQL | full-reset SQL tested · live SQL Editor execution pending | Codex | docs/work/2026-12-08-database-reset.md |
 | 2026-12-08-pending-deploy | Ten-minute pending review lock, GitHub connection and Vercel publication | published · GitHub CI/live checks pass; 0017 + final scheduler user-confirmed | Codex | docs/work/2026-12-08-pending-deploy.md |
 | 2026-12-08-project-review-tour | Pointing buddy tour, project review/admin entries and leaderboard | code/tests + live Web2API pass · 0015–0016 and browser verification pending | Codex | docs/work/2026-12-08-project-review-tour.md |
 | 2026-12-08-completion-preview | Reehaz course completion for final-project preview and video NaN fix | video fix/checks pass · preview SQL ready; live write blocked by DB grants | Codex | docs/work/2026-12-08-completion-preview.md |
