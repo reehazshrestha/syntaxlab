@@ -1,0 +1,20 @@
+{
+  "welcome": "def welcome():\n    return \"Welcome to Python!\"",
+  "greet": "def greet(name):\n    return f\"Hello, {name}!\"",
+  "add_numbers": "def add_numbers(left, right):\n    return int(left) + int(right)",
+  "total_cost": "def total_cost(quantity, price, delivery):\n    return quantity * price + delivery",
+  "sign_label": "def sign_label(n):\n    if n > 0: return \"positive\"\n    if n < 0: return \"negative\"\n    return \"zero\"",
+  "sum_evens": "def sum_evens(numbers):\n    return sum(n for n in numbers if n % 2 == 0)",
+  "normalize_name": "def normalize_name(text):\n    return \" \".join(text.lower().split())",
+  "unique_in_order": "def unique_in_order(values):\n    result = []\n    for value in values:\n        if value not in result: result.append(value)\n    return result",
+  "count_words": "def count_words(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n    return counts",
+  "checkout": "def checkout(price, percent, shipping=0):\n    return price * (1 - percent / 100) + shipping",
+  "nonnegative_squares": "def nonnegative_squares(numbers):\n    return [n*n for n in numbers if n >= 0]",
+  "clamp": "def clamp(value, low, high):\n    return min(max(value, low), high)",
+  "parse_nonnegative": "def parse_nonnegative(text):\n    try:\n        number = int(text)\n    except ValueError:\n        return None\n    return number if number >= 0 else None",
+  "total_scores": "import json\ndef total_scores(text):\n    return sum(json.loads(text).values())",
+  "counter_after": "class Counter:\n    def __init__(self, start=0): self.value = start\n    def increment(self):\n        self.value += 1\n        return self.value\ndef counter_after(start, steps):\n    counter = Counter(start)\n    for _ in range(steps): counter.increment()\n    return counter.value",
+  "discounted_total": "class Product:\n    def __init__(self, price): self.price = price\n    def total(self): return self.price\nclass DiscountedProduct(Product):\n    def __init__(self, price, percent):\n        super().__init__(price)\n        self.percent = percent\n    def total(self): return super().total() * (1-self.percent/100)\ndef discounted_total(price, percent):\n    return DiscountedProduct(price, percent).total()",
+  "basket_total": "class LineItem:\n    def __init__(self, price, quantity): self.price, self.quantity = price, quantity\n    def total(self): return self.price * self.quantity\nclass Basket:\n    def __init__(self): self.items = []\n    def total(self): return sum(item.total() for item in self.items)\ndef basket_total(rows):\n    basket = Basket()\n    for price, quantity in rows: basket.items.append(LineItem(price, quantity))\n    return basket.total()",
+  "stock_after": "class Stock:\n    def __init__(self, quantity): self.quantity = quantity\n    @property\n    def quantity(self): return self._quantity\n    @quantity.setter\n    def quantity(self, value):\n        if value < 0: raise ValueError(\"Quantity cannot be negative\")\n        self._quantity = value\ndef stock_after(initial, updated):\n    try:\n        stock = Stock(initial)\n        stock.quantity = updated\n        return stock.quantity\n    except ValueError:\n        return \"invalid\""
+}
