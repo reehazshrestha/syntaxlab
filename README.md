@@ -35,7 +35,7 @@ Apply the SQL files in `supabase/migrations/` in numeric order. The project-revi
 
 ## Deploy on Vercel
 
-Import this repository into Vercel as a Next.js project, configure the environment variables from `.env.example`, and apply all database migrations first. The requested production name is `syntaxlab.vercel.app`; availability and ownership must be verified in Vercel.
+Import this repository into Vercel as a Next.js project, configure the environment variables from `.env.example`, and apply all database migrations first. The verified production address is **[syntaxlab-lemon.vercel.app](https://syntaxlab-lemon.vercel.app)**. Both `syntaxlab.vercel.app` and `syntax-lab.vercel.app` are owned by other projects.
 
 Review jobs are stored in Postgres and retried by a minute-based Supabase scheduler. Run [schedule-project-reviews.sql](supabase/admin/schedule-project-reviews.sql) after replacing its URL and secret placeholders. This lets reviews recover even after the student closes the page. The app sends a quick submission response instead of keeping a browser request open for ten minutes. See the [deployment guide](docs/DEPLOYMENT.md).
 
