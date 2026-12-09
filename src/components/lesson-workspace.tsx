@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client";
 import { usePythonRunner } from "@/hooks/use-python-runner";
 import { MarkdownDoc } from "@/components/markdown-doc";
 import { PythonCode } from "@/components/python-code";
+import { UserAvatar } from "@/components/user-avatar";
 const loadQuizGate = () => import("@/components/quiz-gate").then(module => module.QuizGate);
 const QuizGate = dynamic(loadQuizGate, { loading: () => <SectionLoading /> });
 const loadCodeLab = () => import("@/components/code-lab").then(module => module.CodeLab);
@@ -341,9 +342,11 @@ export function LessonWorkspace({
                 solutions.map((solution) => (
                   <article key={solution.username} data-spotlight className="panel">
                     <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-                      <span className="text-sm">
-                        {solution.full_name}{" "}
-                        <span className="font-mono text-[10px] text-muted">@{solution.username}</span>
+                      <span className="flex min-w-0 items-center gap-2 text-sm">
+                        <UserAvatar username={solution.username} size={30} />
+                        <span className="min-w-0 truncate">{solution.full_name}{" "}
+                          <span className="font-mono text-[10px] text-muted">@{solution.username}</span>
+                        </span>
                         {solution.used_ai_hint && <span className="chip chip-quiet">Used Gemini for hints</span>}
                       </span>
                       <span className="ledger text-muted">

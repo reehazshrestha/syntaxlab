@@ -8,4 +8,4 @@ Progress: Failed RPC responses now contain only each submitted index and a corre
 
 Verification: Inspected SQL/API/UI mapping and confirmed the direct RPC and route omit answer indexes/explanations on failed attempts. Tests and build were not run.
 
-Delivery: local code complete. Run `supabase/migrations/0020_quiz_retry_privacy.sql`, then `supabase/migrations/0021_quiz_wrong_selection_feedback.sql` in the Supabase SQL Editor; applying 0021 last enables per-selection feedback while retaining answer privacy.
+Delivery: published at `2a9b9966d29e7a428d819cbe019034667f2d8511`. GitHub CI passed and Vercel production is READY. Run `supabase/migrations/0020_quiz_retry_privacy.sql`, then `supabase/migrations/0021_quiz_wrong_selection_feedback.sql` in the Supabase SQL Editor; applying 0021 last enables per-selection feedback while retaining answer privacy.

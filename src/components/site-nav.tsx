@@ -5,6 +5,7 @@ import { getViewer } from "@/lib/supabase/server";
 import { SignOutButton } from "@/components/sign-out-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SoundToggle } from "@/components/sound-toggle";
+import { UserAvatar } from "@/components/user-avatar";
 
 export async function SiteNav() {
   const { supabase, profile } = await getViewer();
@@ -57,7 +58,7 @@ export async function SiteNav() {
                   data-tour="profile-link"
                   title="Public profile"
                 >
-                  <span className="size-1.5 shrink-0 rounded-full bg-lime shadow-[0_0_8px_var(--color-lime)]" aria-hidden="true" />
+                  <UserAvatar username={profile.username} size={24} className="border-0" />
                   <span className="truncate">@{profile.username}</span>
                 </Link>
                 <span data-tour="settings" className="flex items-center gap-2">

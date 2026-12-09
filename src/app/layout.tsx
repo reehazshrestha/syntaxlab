@@ -2,6 +2,7 @@ import { RouteScrollReset } from "@/components/route-scroll-reset";
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "@/lib/vendor/blobatar/motion.css";
 import { NetworkStatus } from "@/components/network-status";
 import { SiteNav } from "@/components/site-nav";
 import { AmbientGlass } from "@/components/ambient-glass";

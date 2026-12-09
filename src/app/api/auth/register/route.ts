@@ -45,10 +45,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Server is not configured. Add the Supabase env vars." }, { status: 500 });
   }
 
+  // Escape SQL ILIKE wildcards so a username containing '_' matches literally.
+  const usernamePattern = username.replace(/[\\%_]/g, "\\$&");
   const { data: taken } = await admin
     .from("profiles")
     .select("id")
-    .ilike("username", username)
+    .ilike("username", usernamePattern)
     .maybeSingle();
   if (taken) {
     return NextResponse.json({ error: "That username is already taken." }, { status: 409 });
@@ -90,6 +92,16 @@ export async function POST(request: Request) {
   });
 
   if (createError || !created.user) {
+    // The database's case-insensitive unique index is the final authority. If
+    // two signups raced past the first lookup, report the winner clearly.
+    const { data: usernameOwner } = await admin
+      .from("profiles")
+      .select("id")
+      .ilike("username", usernamePattern)
+      .maybeSingle();
+    if (usernameOwner || /profiles_username_key/i.test(createError?.message ?? "")) {
+      return NextResponse.json({ error: "That username is already taken." }, { status: 409 });
+    }
     const duplicate = createError?.message?.toLowerCase().includes("already");
     return NextResponse.json(
       { error: duplicate ? "An account with that email already exists." : "Could not create the account." },
@@ -109,11 +121,12 @@ export async function POST(request: Request) {
     await admin.auth.admin.deleteUser(userId);
     const message = profileError.message;
     const staleSchema = /email|roll_number|schema cache/i.test(message);
+    const usernameConflict = /profiles_username_key|username/i.test(message);
     return NextResponse.json(
       {
         error: staleSchema
           ? "The database is missing a recent migration. Run supabase/migrations/0005_schema_completion.sql."
-          : message.includes("username")
+          : usernameConflict
             ? "That username is already taken."
             : "Could not create the profile.",
       },

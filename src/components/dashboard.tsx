@@ -1,5 +1,6 @@
 import { RouteWarmup } from "@/components/route-warmup";
 import Link from "@/components/navigation-link";
+import { UserAvatar } from "@/components/user-avatar";
 import type { Profile, Track, LessonProgress } from "@/lib/types";
 
 type LessonRow = Pick<
@@ -74,17 +75,20 @@ export function Dashboard({
     <div className="shell rise py-8 sm:py-10">
       <RouteWarmup hrefs={[nextLesson ? `/learn/${nextLesson.slug}` : readyForProject ? "/project" : null]} />
       <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-7">
-        <div>
-          <p className="eyebrow flex items-center gap-2">
-            <span className="pulse-dot" aria-hidden="true" />
-            Student workspace
-          </p>
-          <h1 className="display mt-3 text-[clamp(2.5rem,5.4vw,4.4rem)]">
-            {profile.full_name.split(" ")[0]}, <em>back at it.</em>
-          </h1>
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            @{profile.username} · {profile.role} · {activeTrack?.language ?? "python"}
-          </p>
+        <div className="flex items-center gap-4">
+          <UserAvatar username={profile.username} size={64} className="border-lime/30 bg-lime/[0.06]" />
+          <div>
+            <p className="eyebrow flex items-center gap-2">
+              <span className="pulse-dot" aria-hidden="true" />
+              Student workspace
+            </p>
+            <h1 className="display mt-3 text-[clamp(2.5rem,5.4vw,4.4rem)]">
+              {profile.full_name.split(" ")[0]}, <em>back at it.</em>
+            </h1>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              @{profile.username} · {profile.role} · {activeTrack?.language ?? "python"}
+            </p>
+          </div>
         </div>
 
         <div data-spotlight className="panel grid grid-cols-2 sm:grid-cols-4">
@@ -306,9 +310,11 @@ export function Dashboard({
                   <span className={`ledger ${i < 3 ? "text-lime" : "text-muted"}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <Link href={`/u/${row.username}`} className="truncate hover:text-lime">
-                    {row.full_name}
-                    <span className="ml-2 font-mono text-[10px] text-muted">@{row.username}</span>
+                  <Link href={`/u/${row.username}`} className="flex min-w-0 items-center gap-2 truncate hover:text-lime">
+                    <UserAvatar username={row.username} size={28} />
+                    <span className="truncate">{row.full_name}
+                      <span className="ml-2 font-mono text-[10px] text-muted">@{row.username}</span>
+                    </span>
                   </Link>
                   <span className="ledger text-muted">{row.xp} xp</span>
                 </li>

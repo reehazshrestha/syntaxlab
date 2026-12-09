@@ -1,6 +1,7 @@
 import Link from "@/components/navigation-link";
 import { notFound } from "next/navigation";
 import { getViewer, supabaseConfigured } from "@/lib/supabase/server";
+import { UserAvatar } from "@/components/user-avatar";
 
 export const dynamic = "force-dynamic";
 
@@ -68,10 +69,15 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
             <span className="size-1.5 rounded-full bg-iris shadow-[0_0_10px_var(--color-iris)]" aria-hidden="true" />
             Public student profile
           </p>
-          <h1 className="display mt-4 text-[clamp(2.9rem,6.4vw,5.2rem)]">{profile.full_name}</h1>
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            @{profile.username} · joined {new Date(profile.created_at).toLocaleDateString()}
-          </p>
+          <div className="mt-4 flex min-w-0 items-center gap-4">
+            <UserAvatar username={profile.username} size={88} animate="always" className="border-iris/30 bg-iris/[0.06]" />
+            <div className="min-w-0">
+              <h1 className="display break-words text-[clamp(2.4rem,6vw,5.2rem)]">{profile.full_name}</h1>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                @{profile.username} · joined {new Date(profile.created_at).toLocaleDateString()}
+              </p>
+            </div>
+          </div>
 
           <div data-spotlight className="panel mt-8 grid grid-cols-3">
             {[

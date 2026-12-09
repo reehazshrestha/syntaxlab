@@ -1,0 +1,1 @@
+SyntaxLab is a roster-gated Python lab for college students: read a short lesson, pass the gate, then make code actually run in the browser. 250 XP and two solved lessons in, the profile is the receipt.
