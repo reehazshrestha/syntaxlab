@@ -1,8 +1,10 @@
 # SyntaxLab — status board
 
-Updated: 2026-12-08 · Latest work: Codex (earlier work: Buffy / opencode)
+Updated: 2026-12-09 · Latest work: Codex (earlier work: Buffy / opencode)
 
 ## Active work
+
+- 2026-12-09-quiz-retries · code published to GitHub/Vercel; migration 0020 pending in Supabase SQL Editor · Codex (sole agent) · Shuffle failed quiz retries; withhold answer keys and explanations until 80% pass. See docs/work/2026-12-09-quiz-retries.md.
 
 - 2026-12-08-reset-ship · complete · owner reset confirmed; live XP/activity checks pass; GitHub CI and Vercel production verified · Codex (sole agent) · Reset learning activity while preserving accounts/roster; publish current beginner and Gemini changes to GitHub/Vercel. See docs/work/2026-12-08-reset-ship.md.
 

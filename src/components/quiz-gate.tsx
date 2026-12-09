@@ -31,6 +31,7 @@ export function QuizGate({
   onPassed: () => void;
 }) {
   const feedback = useFeedback();
+  const [order, setOrder] = useState(() => questions.map((_, i) => i));
   const [active, setActive] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null));
   const [result, setResult] = useState<Result | null>(null);
@@ -89,6 +90,18 @@ export function QuizGate({
   }
 
   function retry() {
+    setOrder((previous) => {
+      const shuffled = [...previous];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      // Every retry changes the order, even if the shuffle drew the same one.
+      if (shuffled.length > 1 && shuffled.every((value, i) => value === previous[i])) {
+        shuffled.push(shuffled.shift()!);
+      }
+      return shuffled;
+    });
     setResult(null);
     setActive(0);
     setAnswers(questions.map(() => null));
@@ -118,15 +131,16 @@ export function QuizGate({
       </div>
 
       <div className="space-y-3 bg-ink/[0.015] p-3 sm:p-4">
-        {questions.map((question, qi) => {
+        {order.map((qi, position) => {
+          const question = questions[qi];
           const chosen = answers[qi];
-          const graded = result?.results[qi];
+          const graded = result?.passed ? result.results[qi] : undefined;
           const settle = graded ? (graded.correct ? "correct" : "incorrect") : null;
 
           return (
             <fieldset
               key={qi}
-              hidden={!result && active !== qi}
+              hidden={!result && active !== position}
               className={`panel rounded-2xl px-4 py-5 transition-colors sm:px-5 ${
                 settle === "correct"
                   ? "border-lime/40"
@@ -136,11 +150,11 @@ export function QuizGate({
               }`}
             >
               <legend className="sr-only">
-                Question {qi + 1} of {questions.length}
+                Question {position + 1} of {questions.length}
               </legend>
               <div className="mb-1 flex items-center justify-between gap-2">
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                  Question {qi + 1} of {questions.length}
+                  Question {position + 1} of {questions.length}
                 </p>
                 {settle && (
                   <span
@@ -224,7 +238,7 @@ export function QuizGate({
       {!result && <nav aria-label="Quiz questions" className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4">
         <button type="button" className="btn btn-ghost" disabled={active === 0 || pending} onClick={() => setActive(n => n - 1)}>← Previous question</button>
         <span className="text-xs text-muted">Question {active + 1} of {questions.length}</span>
-        <button type="button" className="btn btn-ghost" disabled={active >= questions.length - 1 || answers[active] === null || pending} onClick={() => setActive(n => n + 1)}>Next question →</button>
+        <button type="button" className="btn btn-ghost" disabled={active >= questions.length - 1 || answers[order[active]] === null || pending} onClick={() => setActive(n => n + 1)}>Next question →</button>
       </nav>}
       <div className="border-t border-line px-4 py-4 sm:px-5" aria-live="polite">
         {result ? (
@@ -244,7 +258,7 @@ export function QuizGate({
               <p className="mt-1 text-sm text-ink/75">
                 {result.passed
                   ? `${result.score}/${result.total} correct — review the explanations, then continue to the lab.`
-                  : `${result.score}/${result.total} correct. Read why each answer works, then try again.`}
+                  : `${result.score}/${result.total} correct. Review the lesson, then retry with shuffled questions. Answers are shown after you pass.`}
               </p>
             </div>
             {result.passed && <button type="button" className="btn btn-lime" onClick={onPassed}>Continue to Lab →</button>}

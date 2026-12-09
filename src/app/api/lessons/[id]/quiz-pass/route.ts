@@ -37,7 +37,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   const payload = data as { score?: number; total?: number; passed?: boolean } | null;
   if (!payload || !payload.passed) {
-    return NextResponse.json(payload ?? { score: 0, total: 0, passed: false });
+    return NextResponse.json({
+      score: payload?.score ?? 0,
+      total: payload?.total ?? 0,
+      passed: false,
+      results: [],
+    });
   }
 
   // `submit_quiz` is the only writer of quiz_passed; it is idempotent.
