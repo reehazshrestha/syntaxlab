@@ -35,13 +35,32 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  const payload = data as { score?: number; total?: number; passed?: boolean } | null;
+  const payload = data as {
+    score?: number;
+    total?: number;
+    passed?: boolean;
+    results?: unknown;
+  } | null;
   if (!payload || !payload.passed) {
+    // Failed attempts may reveal only whether the learner's own selection was
+    // correct. Never forward answer indexes or explanations before passing.
+    const results: { selected: number | null; correct: boolean }[] = [];
+    if (Array.isArray(payload?.results)) {
+      for (const item of payload.results) {
+        if (!item || typeof item !== "object") continue;
+        const result = item as { selected?: unknown; correct?: unknown };
+        if (typeof result.correct !== "boolean") continue;
+        results.push({
+          selected: Number.isInteger(result.selected) ? (result.selected as number) : null,
+          correct: result.correct,
+        });
+      }
+    }
     return NextResponse.json({
       score: payload?.score ?? 0,
       total: payload?.total ?? 0,
       passed: false,
-      results: [],
+      results,
     });
   }
 

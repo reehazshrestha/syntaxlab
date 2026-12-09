@@ -7,9 +7,9 @@ import { useFeedback } from "@/lib/feedback";
 
 type GradedQuestion = {
   selected: number | null;
-  answer: number;
+  answer?: number;
   correct: boolean;
-  explanation: string;
+  explanation?: string;
 };
 
 type Result = {
@@ -134,7 +134,7 @@ export function QuizGate({
         {order.map((qi, position) => {
           const question = questions[qi];
           const chosen = answers[qi];
-          const graded = result?.passed ? result.results[qi] : undefined;
+          const graded = result?.results[qi];
           const settle = graded ? (graded.correct ? "correct" : "incorrect") : null;
 
           return (
@@ -173,7 +173,9 @@ export function QuizGate({
               <div className="grid gap-2">
                 {question.options.map((option, oi) => {
                   const selected = chosen === oi;
-                  const isAnswer = graded ? graded.answer === oi : false;
+                  const isAnswer = graded?.answer === oi;
+                  const chosenCorrect = selected && graded?.correct === true;
+                  const chosenIncorrect = selected && graded?.correct === false;
                   return (
                     <label
                       key={oi}
@@ -181,9 +183,11 @@ export function QuizGate({
                         graded
                           ? isAnswer
                             ? "border-lime/60 bg-lime/[0.1] text-ink"
-                            : selected
-                              ? "border-rust/50 bg-rust/[0.08] text-ink/80"
-                              : "border-line bg-ink/[0.02] text-muted"
+                            : chosenIncorrect
+                              ? "border-rust/70 bg-rust/[0.24] text-ink"
+                              : chosenCorrect
+                                ? "border-lime/60 bg-lime/[0.1] text-ink"
+                                : "border-line bg-ink/[0.02] text-muted"
                           : selected
                             ? "cursor-pointer border-lime/60 bg-lime/[0.1] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_0_30px_-18px_rgba(200,255,62,.9)]"
                             : "cursor-pointer border-line bg-ink/[0.03] text-ink/75 hover:border-ink/30 hover:bg-ink/[0.06]"
@@ -193,7 +197,9 @@ export function QuizGate({
                         type="radio"
                         name={`q-${qi}`}
                         className="size-4 shrink-0 accent-lime"
+                        style={chosenIncorrect ? { accentColor: "var(--color-rust)" } : undefined}
                         checked={selected}
+                        aria-invalid={chosenIncorrect || undefined}
                         disabled={locked || pending}
                         onChange={() =>
                           setAnswers((current) => current.map((v, i) => (i === qi ? oi : v)))
@@ -201,10 +207,12 @@ export function QuizGate({
                       />
                       <span
                         className={`grid size-6 shrink-0 place-items-center rounded-md border font-mono text-[10px] transition-colors ${
-                          isAnswer
+                          isAnswer || chosenCorrect
                             ? "border-lime/60 bg-acid text-void"
-                            : selected
-                              ? graded ? "border-rust/50 text-rust" : "border-lime/60 text-lime"
+                            : chosenIncorrect
+                              ? "border-rust/70 bg-rust/[0.24] text-rust"
+                              : selected
+                              ? "border-lime/60 text-lime"
                               : "border-line text-muted group-hover:border-ink/30"
                         }`}
                       >
@@ -243,13 +251,14 @@ export function QuizGate({
       <div className="border-t border-line px-4 py-4 sm:px-5" aria-live="polite">
         {result ? (
           <div
-            className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3.5 py-3 ${
-              result.passed ? "border-lime/45 bg-lime/[0.07]" : "border-rust/45 bg-rust/[0.07]"
+            data-result={result.passed ? "passed" : "failed"}
+            className={`quiz-result flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3.5 py-3 ${
+              result.passed ? "border-lime/45 bg-lime/[0.07]" : "border-rust/60"
             }`}
           >
             <div>
               <p
-                className={`font-mono text-[11px] uppercase tracking-[0.12em] ${
+                className={`quiz-result-title font-mono text-[11px] uppercase tracking-[0.12em] ${
                   result.passed ? "text-lime" : "text-rust"
                 }`}
               >
@@ -263,7 +272,7 @@ export function QuizGate({
             </div>
             {result.passed && <button type="button" className="btn btn-lime" onClick={onPassed}>Continue to Lab →</button>}
             {!result.passed && (
-              <button type="button" className="btn" onClick={retry}>
+              <button type="button" className="btn btn-danger" onClick={retry}>
                 Try again
               </button>
             )}

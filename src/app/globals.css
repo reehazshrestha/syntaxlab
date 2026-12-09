@@ -484,6 +484,24 @@ html[data-theme="light"] {
       0 14px 34px -18px rgba(0, 0, 0, 0.55);
   }
 
+  .btn-danger {
+    border-color: color-mix(in oklab, var(--color-rust) 48%, transparent);
+    background: color-mix(in oklab, var(--color-rust) 12%, var(--color-paper));
+    color: var(--color-rust);
+    box-shadow: inset 0 1px 0 var(--glass-inset), 0 10px 30px -18px color-mix(in oklab, var(--color-rust) 25%, transparent);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--color-rust) 72%, transparent);
+    background: color-mix(in oklab, var(--color-rust) 20%, var(--color-paper));
+    color: var(--color-rust);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-rust) 25%, transparent), 0 12px 28px -16px color-mix(in oklab, var(--color-rust) 55%, transparent);
+  }
+
+  .btn-danger::after {
+    display: none;
+  }
+
   .btn-ghost {
     border-color: transparent;
     background: transparent;
@@ -1312,6 +1330,29 @@ html[data-lite="true"] .reveal-late {
   .card-hover:hover {
     transform: none;
   }
+}
+
+/* Failed quiz feedback must read as an error against the green-accented panel. */
+.quiz-result[data-result="failed"] {
+  background: color-mix(in oklab, var(--color-rust) 48%, var(--color-paper));
+  border-color: var(--color-rust);
+}
+
+.quiz-result[data-result="failed"] .quiz-result-title {
+  color: var(--color-rust);
+}
+
+.quiz-result[data-result="failed"] .btn-danger {
+  border-color: var(--color-rust);
+  background: color-mix(in oklab, var(--color-rust) 42%, var(--color-paper));
+  color: var(--color-ink);
+}
+
+.quiz-result[data-result="failed"] .btn-danger:hover:not(:disabled) {
+  border-color: var(--color-rust);
+  background: color-mix(in oklab, var(--color-rust) 56%, var(--color-paper));
+  color: var(--color-ink);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-rust) 38%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
