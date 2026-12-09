@@ -230,7 +230,7 @@ export function QuizGate({
                     graded.correct ? "border-lime text-ink/70" : "border-rust text-ink/70"
                   }`}
                 >
-                  {!graded.correct && (
+                  {!graded.correct && graded.answer !== undefined && (
                     <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
                       Answer: {String.fromCharCode(65 + graded.answer)}
                     </p>
