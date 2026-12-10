@@ -4,7 +4,9 @@ Updated: 2026-12-09 · Latest work: Codex (earlier work: Buffy / opencode)
 
 ## Active work
 
-- 2026-12-09-complete-avatar-release · in progress · build passes; GitHub DNS resolution currently failing, so publication and Vercel deploy are pending · Codex (sole agent) · Publish the previously local Blobatar username avatars and verify production. See docs/work/2026-12-09-blobatar-avatars.md.
+- 2026-12-10-lab-ai-review · implemented locally; TypeScript, regression tests and build pass; migration 0022/deployment pending; publish attempt blocked because `.git` is empty and workspace network egress is denied · Codex (sole agent) · GeminiWeb2API lab instruction checks and plain English feedback. See docs/work/2026-12-10-lab-ai-review.md.
+
+- 2026-12-09-vercel-remotion-build · in progress · local `npm run build` passes after removing `brag-output/`; user must push deletion from the Git clone to retrigger Vercel · Codex (sole agent) · See docs/work/2026-12-09-vercel-remotion-build.md.
 
 - 2026-12-09-quiz-wrong-option · published to GitHub/Vercel; CI passed; migrations 0020 then 0021 pending in Supabase · Codex (sole agent) · See docs/work/2026-12-09-quiz-wrong-option.md.
 
@@ -24,7 +26,7 @@ Updated: 2026-12-09 · Latest work: Codex (earlier work: Buffy / opencode)
 | 2026-12-09-quiz-wrong-option-release | Publish red wrong-answer feedback to GitHub/Vercel | complete · commit 2a9b996; GitHub CI passed; production deployment READY; Supabase SQL remains pending | Codex | quiz UI/API, migrations 0020–0021, docs/work/2026-12-09-quiz-wrong-option-release.md |
 | 2026-12-09-quiz-failure-color | Red failed-quiz feedback | corrected locally · explicit failed-state selector now forces a strong red surface over panel styling; build not run | Codex | src/components/quiz-gate.tsx, src/app/globals.css, docs/work/2026-12-09-quiz-failure-color.md |
 | 2026-12-09-blobatar-avatars | Username-based Blobatar avatars and unique signup handles | complete · hover/profile motion, reduced-motion support, case-insensitive DB uniqueness preserved; build not run | Codex | src/components/user-avatar.tsx, src/lib/vendor/blobatar/, registration, profile surfaces, docs/work/2026-12-09-blobatar-avatars.md |
-| 2026-12-08-brag-video | 24 s launch video from real live-site captures, with music, SFX and typography | delivered · 737 frames, poster baked, audio checked | opencode | brag-output/, docs/work/2026-12-08-brag-video.md |
+| 2026-12-08-brag-video | 24 s launch video from real live-site captures, with music, SFX and typography | removed at user's request on 2026-12-09, including video, Remotion source and supporting captures | opencode | docs/work/2026-12-08-brag-video.md |
 | 2026-12-08-guest-only-auth | Redirect signed-in users away from login/register | deployed · middleware regressions, build, GitHub CI and guest-route checks pass | Codex | docs/work/2026-12-08-guest-only-auth.md |
 | 2026-12-08-database-reset | Reset requested data and provide admin bootstrap SQL | full-reset SQL tested · live SQL Editor execution pending | Codex | docs/work/2026-12-08-database-reset.md |
 | 2026-12-08-pending-deploy | Ten-minute pending review lock, GitHub connection and Vercel publication | published · GitHub CI/live checks pass; 0017 + final scheduler user-confirmed | Codex | docs/work/2026-12-08-pending-deploy.md |

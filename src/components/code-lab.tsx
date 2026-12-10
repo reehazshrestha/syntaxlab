@@ -160,7 +160,7 @@ export function CodeLab({
     setAlert({
       tone: "success",
       title: "All tests passed",
-      detail: "Saving your solution…",
+      detail: "Checking your code against the exercise instructions…",
     });
 
     setSaving(true);
@@ -171,13 +171,13 @@ export function CodeLab({
         body: JSON.stringify({ code }),
       });
       const payload = (await res.json().catch(() => null)) as
-        | { solved?: boolean; xp_awarded?: number; error?: string }
+        | { solved?: boolean; xp_awarded?: number; error?: string; reviewRejected?: boolean; feedback?: string }
         | null;
 
       if (!res.ok || !payload) {
         const detail = payload?.error ?? "The server could not save your solution.";
-        setAlert({ tone: "error", title: "Tests passed, save failed", detail });
-        feedback.error("Could not save your solution", detail);
+        setAlert({ tone: "error", title: payload?.reviewRejected ? "Check the exercise instructions" : "Could not complete review", detail });
+        feedback.error(payload?.reviewRejected ? "Changes needed" : "Could not save your solution", detail);
         return;
       }
 
@@ -189,7 +189,7 @@ export function CodeLab({
         setAlert({
           tone: "success",
           title: "Lesson solved",
-          detail: `+${awarded} XP saved. The next lesson is unlocked.`,
+          detail: `${payload.feedback ?? "Your solution meets the exercise instructions."} +${awarded} XP saved. The next lesson is unlocked.`,
         });
         feedback.success("Lesson solved", `+${awarded} XP · next lesson unlocked`);
         onSolved(awarded);
@@ -197,7 +197,7 @@ export function CodeLab({
         setAlert({
           tone: "success",
           title: "Solution updated",
-          detail: "You already earned XP for this lesson. Your new code is saved.",
+          detail: payload.feedback ?? "You already earned XP for this lesson. Your new code is saved.",
         });
         feedback.success("Solution updated", "Your saved code is now up to date.");
       }

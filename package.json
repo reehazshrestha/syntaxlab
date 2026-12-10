@@ -18,7 +18,8 @@
     "test:buddy": "node scripts/test-buddy.mjs",
     "test:projects": "node scripts/test-project-review.mjs && node scripts/test-project-reviews-sql.mjs",
     "test:pending-reviews": "node scripts/test-pending-reviews.mjs",
-    "test:learning": "python3 scripts/test-learning-content.py && python3 scripts/test-beginner-runtime.py && node scripts/test-learning-ui.mjs"
+    "test:learning": "python3 scripts/test-learning-content.py && python3 scripts/test-beginner-runtime.py && node scripts/test-learning-ui.mjs",
+    "test:lab-review": "node scripts/test-lab-review.mjs"
   },
   "dependencies": {
     "@remotion/fonts": "^4.0.549",
