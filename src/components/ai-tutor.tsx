@@ -272,7 +272,7 @@ export function AiTutor({
             <span>{usedAiHint ? "Used Gemini for hints" : "No Gemini hint used"}</span>
             <span aria-hidden="true">·</span>
             <span className={usedAiHint ? "text-amber" : "text-lime"}>
-              {usedAiHint ? "100 xp reward" : "125 xp reward"}
+              {usedAiHint ? "100 xp reward" : "150 xp reward"}
             </span>
           </p>
         </div>

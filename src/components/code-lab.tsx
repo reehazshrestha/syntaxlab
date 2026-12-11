@@ -160,7 +160,7 @@ export function CodeLab({
     setAlert({
       tone: "success",
       title: "All tests passed",
-      detail: "Checking your code against the exercise instructions…",
+      detail: "Your code passed the local tests. Gemini is checking the exercise instructions now. This usually takes a few seconds.",
     });
 
     setSaving(true);
@@ -235,7 +235,7 @@ export function CodeLab({
           </span>
           <span className="flex items-center gap-2">
             <span className="chip chip-quiet">
-              {usedAiHint ? `${xpReward} xp` : `${xpReward}–${maxXp} xp`}
+              {usedAiHint ? `${xpReward} xp · Gemini used` : `${maxXp} xp · no Gemini hint`}
             </span>
             {solved && <span className="chip chip-lime">solved</span>}
           </span>
@@ -388,7 +388,7 @@ export function CodeLab({
                   onClick={() => void submitSolution()}
                   disabled={busy}
                 >
-                  {running ? "Running…" : allPassed ? "Submit again" : "Submit solution"}
+                  {running ? "Running…" : saving ? "Gemini reviewing…" : allPassed ? "Submit again" : "Submit solution"}
                 </button>
               </div>
               {status === "error" && (

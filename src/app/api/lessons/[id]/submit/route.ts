@@ -4,7 +4,7 @@ import { getViewer } from "@/lib/supabase/server";
 import { reviewLab } from "@/lib/lab-review";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_CODE = 20_000;

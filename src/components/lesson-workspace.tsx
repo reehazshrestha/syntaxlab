@@ -117,7 +117,7 @@ export function LessonWorkspace({
 
   const videoId = youtubeId(lesson.video_url);
   const displayedXpReward = solved
-    ? progress?.xp_awarded ?? lesson.xp_reward + (usedAiHint ? 0 : 25)
+    ? progress?.xp_awarded ?? lesson.xp_reward + (usedAiHint ? 0 : 50)
     : lesson.xp_reward + (usedAiHint ? 0 : 50);
 
   useEffect(() => {
@@ -304,7 +304,7 @@ export function LessonWorkspace({
                 lessonId={lesson.id}
                 challenge={lesson.challenge}
                 xpReward={lesson.xp_reward}
-                xpBonus={25}
+                xpBonus={50}
                 usedAiHint={usedAiHint}
                 code={code}
                 setCode={setCode}

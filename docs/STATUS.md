@@ -1,10 +1,10 @@
 # SyntaxLab — status board
 
-Updated: 2026-12-09 · Latest work: Codex (earlier work: Buffy / opencode)
+Updated: 2026-12-11 · Latest work: Codex (earlier work: Buffy / opencode)
 
 ## Active work
 
-- 2026-12-11-xp-profile-code · dashboard/reward display shows 150 without AI /100 with AI; migration 0023 adds historical award tracking and profile code, 0024 changes future award; production build passes; publish pending · Codex (sole agent) · See docs/work/2026-12-11-xp-profile-code.md.
+- 2026-12-11-xp-profile-code · corrected 125 XP fallback, kept historical recorded awards accurate, reduced lab AI review timeout/payload and added review progress messaging; production build passes; latest changes not pushed · Codex (sole agent) · See docs/work/2026-12-11-xp-profile-code.md.
 
 - 2026-12-10-bibek-progress-correction · first SQL run rolled back because only one target lab was solved; revised idempotent correction is ready to rerun; quiz results and XP preserved · Codex (sole agent) · See docs/work/2026-12-10-bibek-progress-correction.md.
 
