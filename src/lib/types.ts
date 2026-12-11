@@ -65,6 +65,7 @@ export type LessonProgress = {
   quiz_passed: boolean;
   solved: boolean;
   used_ai_hint: boolean;
+  xp_awarded?: number | null;
   code: string | null;
   completed_at: string | null;
   updated_at: string;

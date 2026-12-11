@@ -4,6 +4,10 @@ Updated: 2026-12-09 · Latest work: Codex (earlier work: Buffy / opencode)
 
 ## Active work
 
+- 2026-12-11-xp-profile-code · dashboard/reward display shows 150 without AI /100 with AI; migration 0023 adds historical award tracking and profile code, 0024 changes future award; production build passes; publish pending · Codex (sole agent) · See docs/work/2026-12-11-xp-profile-code.md.
+
+- 2026-12-10-bibek-progress-correction · first SQL run rolled back because only one target lab was solved; revised idempotent correction is ready to rerun; quiz results and XP preserved · Codex (sole agent) · See docs/work/2026-12-10-bibek-progress-correction.md.
+
 - 2026-12-10-lab-ai-review · implemented locally; TypeScript, regression tests and build pass; migration 0022/deployment pending; publish attempt blocked because `.git` is empty and workspace network egress is denied · Codex (sole agent) · GeminiWeb2API lab instruction checks and plain English feedback. See docs/work/2026-12-10-lab-ai-review.md.
 
 - 2026-12-09-vercel-remotion-build · in progress · local `npm run build` passes after removing `brag-output/`; user must push deletion from the Git clone to retrigger Vercel · Codex (sole agent) · See docs/work/2026-12-09-vercel-remotion-build.md.

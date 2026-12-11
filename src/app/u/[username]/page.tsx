@@ -2,6 +2,7 @@ import Link from "@/components/navigation-link";
 import { notFound } from "next/navigation";
 import { getViewer, supabaseConfigured } from "@/lib/supabase/server";
 import { UserAvatar } from "@/components/user-avatar";
+import { PythonCode } from "@/components/python-code";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,8 @@ type PublicProfile = {
     title: string;
     track_id: string;
     xp_reward: number;
+    used_ai_hint: boolean;
+    code: string | null;
     completed_at: string;
   }[];
 };
@@ -100,19 +103,32 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
           ) : (
             <ol data-spotlight className="panel mt-4 divide-y divide-line">
               {solved.map((lesson, i) => (
-                <li
-                  key={lesson.slug}
-                  className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-ink/[0.03]"
-                >
-                  <span className="ledger text-muted">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className="block text-sm">{lesson.title}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                      {lesson.track_id}
-                    </span>
-                  </span>
-                  <span className="ledger text-lime">+{lesson.xp_reward} xp</span>
-                </li>
+                  <li key={lesson.slug}>
+                    <details className="group">
+                      <summary className="grid cursor-pointer list-none grid-cols-[2rem_1fr_auto] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-ink/[0.03] [&::-webkit-details-marker]:hidden">
+                        <span className="ledger text-muted">{String(i + 1).padStart(2, "0")}</span>
+                        <span>
+                          <span className="block text-sm">{lesson.title}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                            {lesson.track_id} · click to view lab code
+                          </span>
+                        </span>
+                        <span className="ledger text-lime">+{lesson.xp_reward} xp</span>
+                      </summary>
+                      <div className="border-t border-line px-4 pb-4 pt-3">
+                        <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                          Submitted lab code · {lesson.used_ai_hint ? "Gemini hint used" : "No Gemini hint used"}
+                        </p>
+                        {lesson.code ? (
+                          <div className="overflow-hidden rounded-xl border border-line">
+                            <PythonCode code={lesson.code} />
+                          </div>
+                        ) : (
+                          <p className="text-sm text-muted">No saved code is available for this completed lesson.</p>
+                        )}
+                      </div>
+                    </details>
+                  </li>
               ))}
             </ol>
           )}

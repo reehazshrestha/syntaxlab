@@ -116,6 +116,9 @@ export function LessonWorkspace({
   }
 
   const videoId = youtubeId(lesson.video_url);
+  const displayedXpReward = solved
+    ? progress?.xp_awarded ?? lesson.xp_reward + (usedAiHint ? 0 : 25)
+    : lesson.xp_reward + (usedAiHint ? 0 : 50);
 
   useEffect(() => {
     if (tab !== "solutions" || !solved || solutionsLoaded) return;
@@ -451,9 +454,16 @@ export function LessonWorkspace({
 
             <dl className="mt-4 space-y-2 border-t border-line pt-3 text-sm">
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Reward</dt>
-                <dd className="ledger text-lime">{lesson.xp_reward} xp</dd>
+                <dt className="text-muted">{solved ? "Reward earned" : "Reward if submitted now"}</dt>
+                <dd className="ledger text-lime">{displayedXpReward} xp</dd>
               </div>
+              <p className="text-xs leading-relaxed text-muted">
+                {solved
+                  ? "This lesson's XP is already saved."
+                  : usedAiHint
+                    ? `Using a Gemini hint gives ${lesson.xp_reward} XP.`
+                    : `${lesson.xp_reward} XP base + 50 XP for no Gemini hints.`}
+              </p>
               <div className="flex justify-between gap-3">
                 <dt className="text-muted">Quiz best</dt>
                 <dd className="ledger">{progress?.quiz_score ?? 0}/{quiz.length}</dd>

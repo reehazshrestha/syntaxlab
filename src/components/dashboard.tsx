@@ -204,7 +204,11 @@ export function Dashboard({
                         </span>
                         {isNext && <span className="chip chip-lime">next</span>}
                         {p?.used_ai_hint && <span className="chip chip-quiet">Used Gemini for hints</span>}
-                        {unlocked && <span className="chip chip-quiet">{lesson.xp_reward} xp</span>}
+                        {unlocked && <span className="chip chip-quiet">{p?.solved
+                          ? `${p.xp_awarded ?? lesson.xp_reward + (p.used_ai_hint ? 0 : 50)} XP earned`
+                          : p?.used_ai_hint
+                            ? `${lesson.xp_reward} XP · Gemini used`
+                            : `Up to ${lesson.xp_reward + 50} XP`}</span>}
                         {!unlocked && <span className="chip chip-quiet">locked</span>}
                       </span>
                       <span className="mt-1 block truncate text-sm text-muted">
